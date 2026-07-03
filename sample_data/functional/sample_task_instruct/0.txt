@@ -1,0 +1,71 @@
+{
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_name": "从 Seattle 新上架房源中找到最低价并打开详情确认关键信息",
+      "user_goal": "在首页的 Seattle 新上架房源里找到价格最低的那套，并在详情页确认其价格与地址。",
+      "instruction": "在首页向下滚动到“Newly listed homes in Seattle”板块，比较所有可见房源卡片的标价（包含“Est.”的估价卡片也算在内），找出最低价的那套房源并点击进入详情页。在详情页确认价格与地址文本与所选最低价房源一致。",
+      "constraints": [
+        "必须从“Newly listed homes in Seattle”板块的可见卡片中比较得出最低价",
+        "最低价房源应为带“AUCTION”标签且价格为“Est. $193,900”",
+        "详情页必须能看到与该房源一致的价格数值与地址（街道门牌 + 城市州邮编）"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "从给定截图对应的首页顶部开始"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_name": "计算 Seattle 新上架房源最高价与最低价差值并用作搜索最大预算",
+      "user_goal": "用首页可见的新上架房源价格计算预算差值，并把该差值作为买房搜索的最大价格过滤条件。",
+      "instruction": "在首页的“Newly listed homes in Seattle”板块中找出可见房源的最高价与最低价（最低价为 AUCTION 的 Est. $193,900；最高价为 $2,499,999），计算两者差值，并回到页面顶部的 Buy 搜索框，搜索 Seattle, WA。在搜索结果页（或搜索后的过滤区）把“最大价格（Max price）”设置为你计算出的差值，确保页面上能看到已应用的最大价格数值。",
+      "constraints": [
+        "最高价必须取自首页该板块中标价为“$2,499,999”的卡片",
+        "最低价必须取自首页该板块中标价为“Est. $193,900”的 AUCTION 卡片",
+        "必须计算差值：2,499,999 - 193,900 = 2,306,099",
+        "最终必须在搜索/过滤条件中出现并可见“Max price $2,306,099”（或等价的数字格式 2306099）"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "从给定截图对应的首页开始"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_name": "登录后收藏 Seattle 新上架租房中最低月租的房源并在 Saved Homes 验证",
+      "user_goal": "登录账户并把首页 Seattle 新上架租房里最低月租的那套加入收藏，最后在 Saved Homes 里确认收藏成功。",
+      "instruction": "使用页面右上角的“Sign up or Log in”登录提供的测试账号。登录成功后，滚动到“Newly listed rentals in Seattle”板块，找出所有可见且有明确月租数字的卡片中最低月租的房源（忽略“Contact for price”），点击该卡片的心形收藏按钮。然后打开顶部的“Saved Homes”，确认该租房条目出现在收藏列表中，并能看到其价格为“$1,250/mo”。",
+      "constraints": [
+        "必须先完成登录（使用给定账号）",
+        "在“Newly listed rentals in Seattle”中，最低明确月租应为“$1,250/mo”",
+        "必须通过心形按钮完成收藏",
+        "必须在 Saved Homes 列表中可见该条目与价格“$1,250/mo”作为验证信号"
+      ],
+      "preconditions": [
+        "起始为未登录状态",
+        "从给定截图对应的首页开始"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_name": "在 Seattle 新上架租房中找出“租金区间跨度最小”的房源并打开详情验证区间",
+      "user_goal": "在首页的 Seattle 新上架租房里，找到租金区间（min-max）差值最小的房源并确认其租金区间。",
+      "instruction": "滚动到“Newly listed rentals in Seattle”板块，只在带有租金区间格式“$A - $B/mo”的卡片中进行比较（忽略单一价格与 Contact for price）。分别计算每张区间卡片的跨度 B-A，找出跨度最小的那张并点击进入详情页。在详情页确认该房源仍显示相同的租金区间数值。",
+      "constraints": [
+        "只比较带区间的卡片：例如“$1,750 - $2,200/mo”、“$1,595 - $2,375/mo”、“$1,525 - $1,765/mo”",
+        "必须计算跨度：450、780、240，并选择跨度最小的 240",
+        "最终打开的应是“$1,525 - $1,765/mo”的房源详情"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "从给定截图对应的首页开始"
+      ]
+    }
+  ]
+}

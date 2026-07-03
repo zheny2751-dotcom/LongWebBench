@@ -1,0 +1,419 @@
+{
+  "page_summary": {
+    "site_or_product": "Zillow 房源地图搜索结果页（地图 + 列表）",
+    "page_type": "比较平台",
+    "primary_modules": [
+      "顶部导航与搜索栏（Buy/Rent/Sell 等）",
+      "筛选/排序工具条（价格、卧室/卫浴、房屋类型、更多筛选、排序）",
+      "左侧地图（红色房源标记点、缩放控件）",
+      "右侧房源结果列表（卡片：价格、卧室/卫浴/面积、地址/社区、收藏按钮）",
+      "页尾站点链接与信息区（长页滚动）"
+    ],
+    "notable_interactives": [
+      "筛选器：Price、Beds & Baths、Home Type、More",
+      "排序：Sort（例如 Price low-to-high / Newest）",
+      "地图交互：点击标记点联动列表高亮/弹层、缩放 + / -",
+      "房源卡片：点击进入详情/打开卡片、收藏（心形）",
+      "保存搜索/收藏入口（若显示）",
+      "账户入口（Sign in/账户菜单，若显示）"
+    ],
+    "auth_visible": true,
+    "auth_evidence": [
+      "页面顶部右上角可见“Sign in/Log in”账户入口"
+    ]
+  },
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_type": "selection",
+      "task_name": "筛选可负担独栋并锁定最低价房源",
+      "user_goal": "在当前城市的搜索结果中找到满足条件的最低总价独栋住宅并打开其详情确认关键信息。",
+      "instruction": "在当前 Zillow 地图搜索结果页中，把结果筛选为“独栋/House、至少 3 卧室、价格不高于 $750,000”，然后把排序切换为“价格从低到高”。在筛选结果里打开排序后列表中的第一套房源（最低价），进入/展开该房源详情并确认其价格与卧室数满足条件。",
+      "constraints": [
+        "Home Type 必须为 House（独栋/House）",
+        "Beds 必须为 3+",
+        "Max Price 必须为 $750,000（含）",
+        "Sort 必须为 Price (Low to High)",
+        "最终打开/展示的房源价格必须 <= $750,000，且卧室数 >= 3"
+      ],
+      "preconditions": [
+        "允许未登录完成",
+        "初始处于截图所示的地图 + 列表结果页"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "顶部筛选条中的“Home Type”下拉/按钮",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "Home Type 选项列表中选择“House”（独栋）",
+          "value": "House"
+        },
+        {
+          "action": "click",
+          "target_description": "顶部筛选条中的“Beds & Baths”下拉/按钮",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "Beds 选项中选择“3+”",
+          "value": "3+"
+        },
+        {
+          "action": "click",
+          "target_description": "顶部筛选条中的“Price”下拉/按钮",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "Price 筛选弹层中的“Max price/最高价”输入框",
+          "value": "750000"
+        },
+        {
+          "action": "click",
+          "target_description": "Price 筛选弹层中的“Apply/应用”按钮",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "顶部筛选条中的“Sort/排序”下拉",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "排序选项中选择“Price (Low to High)”",
+          "value": "Price (Low to High)"
+        },
+        {
+          "action": "click",
+          "target_description": "右侧结果列表排序后第一张房源卡片（最低价）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "筛选条/已选筛选条件处可见：House、3+ beds、Max $750,000（或等价显示如“Up to $750k”）",
+        "排序控件当前显示为“Price (Low to High)”",
+        "已打开/展示的目标房源在卡片或详情区域中可见其价格（$ 开头）且数值 <= 750000，并且可见“3+ bds/3 bd/4 bd…”等卧室字段满足 >=3"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "House",
+          "3+",
+          "$750",
+          "Price (Low to High)",
+          "bds"
+        ],
+        "layout_assertions": [
+          "结果列表第一张卡片处于打开/选中状态（高亮、展开详情面板或进入详情页）",
+          "筛选条件以 chip/tag/按钮高亮形式呈现"
+        ],
+        "selector_strategy": [
+          "优先定位筛选条中已选条件（chips/按钮高亮文本）",
+          "其次定位排序下拉的当前值文本",
+          "最后在选中卡片/详情面板中抓取 price 与 bds 字段"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证排序当前值",
+            "css": "[data-testid='sortDropdown'] .selected, button[aria-label*='Sort']",
+            "xpath": "//*[contains(.,'Sort')]/following::*[contains(.,'Price')][1]",
+            "aria": "Sort"
+          },
+          {
+            "purpose": "验证选中房源的价格与卧室数",
+            "css": ".list-card.list-card_selected .list-card-price, .selected .property-card-price",
+            "xpath": "(//*[contains(@class,'selected') or contains(@class,'list-card_selected')]//*[contains(.,'$')])[1]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "filtering",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_type": "comparison",
+      "task_name": "对比两套房源并选择每平方英尺单价更低者",
+      "user_goal": "在两套候选房源中比较“价格/面积”并选择更划算的那一套。",
+      "instruction": "在不更改当前城市搜索范围的前提下，将右侧列表按“价格从低到高”排序后，打开列表中的第 1 套与第 2 套房源卡片，分别记录它们的价格与面积（sqft）。计算两者的单价（price ÷ sqft），并最终停留在单价更低的那套房源详情/展开卡片上。",
+      "constraints": [
+        "必须使用排序：Price (Low to High)",
+        "比较对象限定为排序后列表第 1 与第 2 个房源",
+        "必须使用每套房源卡片/详情中展示的 price 与 sqft 数值进行计算",
+        "最终选择并停留在 price/sqft 更低的房源上"
+      ],
+      "preconditions": [
+        "允许未登录完成",
+        "处于地图+列表结果页"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "顶部筛选条中的“Sort/排序”下拉",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "排序选项中选择“Price (Low to High)”",
+          "value": "Price (Low to High)"
+        },
+        {
+          "action": "click",
+          "target_description": "右侧结果列表第 1 个房源卡片，打开/展开以看到 price 与 sqft",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "从第 1 个房源卡片/详情读取 price 与 sqft，计算 price/sqft",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "右侧结果列表第 2 个房源卡片，打开/展开以看到 price 与 sqft",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "从第 2 个房源卡片/详情读取 price 与 sqft，计算 price/sqft，并与第 1 个比较选出更低者",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "回到单价更低的那套房源卡片/详情并保持其为当前选中/展开状态",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "页面仍处于“Price (Low to High)”排序状态（可见排序当前值）",
+        "最终选中的房源卡片/详情中同时可见 price（$ 数值）与 sqft（包含“sqft”字样），且其计算得到的 price/sqft 小于另一套（基于两套卡片中可见的数值计算）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Price (Low to High)",
+          "$",
+          "sqft"
+        ],
+        "layout_assertions": [
+          "两张卡片均曾被打开（可通过浏览历史/最近查看模块或 DOM 中的 visited/selected 状态判断）",
+          "最终只有一张卡片处于 selected/active 状态"
+        ],
+        "selector_strategy": [
+          "定位排序控件当前值",
+          "定位结果列表前两张卡片中的 price 与 sqft 文本节点",
+          "验证最终 selected 卡片的 price 与 sqft 可见"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "抓取列表前两项的价格与面积用于计算校验",
+            "css": ".search-page-list-container li:nth-child(-n+2) [class*='price'], .search-page-list-container li:nth-child(-n+2) :contains('sqft')",
+            "xpath": "(//*[contains(@class,'search') and contains(@class,'list')]//*[self::li or contains(@class,'list-card')])[position()<=2]//*[contains(.,'$') or contains(.,'sqft')]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "very_hard",
+      "coverage_tags": [
+        "comparison",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_type": "mixed",
+      "task_name": "用“更多筛选”锁定大面积房源并在地图上验证位置联动",
+      "user_goal": "找到满足更细筛选条件的房源，并确认地图标记与列表选中项一致。",
+      "instruction": "通过顶部的“More/更多”打开高级筛选，把最小室内面积设为 1500 sqft，并把卧室设为至少 3 卧室（若已设置可保持）。应用筛选后，从右侧列表中任选一套仍满足条件的房源并点击，使其在地图上对应的标记点呈现选中/弹出信息卡。最后确认：列表选中卡片上展示的价格与地图弹层/标记对应展示的价格一致（同一个 $ 数值）。",
+      "constraints": [
+        "More/更多筛选中最小面积 Min sqft 必须为 1500",
+        "卧室数必须为 3+（可在 Beds & Baths 或 More 中设置，以页面可见为准）",
+        "必须触发“列表选中 -> 地图标记联动选中/弹层”",
+        "地图弹层与列表卡片的价格（$ 数值）必须一致"
+      ],
+      "preconditions": [
+        "允许未登录完成",
+        "处于地图+列表结果页"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "顶部筛选条中的“More/更多”按钮",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "More 筛选面板中的“Min sqft/最小面积”输入框",
+          "value": "1500"
+        },
+        {
+          "action": "click",
+          "target_description": "More 筛选面板中的“Apply/应用”按钮",
+          "value": null
+        },
+        {
+          "action": "scroll",
+          "target_description": "右侧结果列表向下滚动到能稳定看到几张房源卡片的位置",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "右侧列表中任意一张可见房源卡片（确保卡片上能看到 sqft 字段）以选中它",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "比较：选中卡片上的价格（$）与地图上弹出的标记信息/小卡片中的价格（$）是否完全一致",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "已应用的筛选条件中可观察到 Min 1500 sqft（以筛选 chip、More 面板回显或结果卡片满足为准），且选中房源卡片中可见“1500+ sqft/≥1500 sqft”相关面积数值",
+        "地图上出现与所选列表卡片联动的选中态标记或信息弹层，并且弹层中显示的价格（$ 数值）与列表选中卡片价格完全一致"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "1500",
+          "sqft",
+          "$"
+        ],
+        "layout_assertions": [
+          "地图上存在打开的 info window/tooltip/popover（可见关闭按钮或气泡容器）",
+          "右侧存在 selected/active 的房源卡片样式（高亮边框/背景）"
+        ],
+        "selector_strategy": [
+          "优先定位 More 筛选回显（输入框 value 或 applied chips）",
+          "定位 selected 卡片的 price 与 sqft 文本",
+          "定位地图 info window 中的 price 文本并与 selected 卡片 price 做字符串一致性校验"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证地图弹层价格与选中卡片价格一致",
+            "css": ".list-card_selected [class*='price'], .map-pane [role='dialog'] [class*='price'], .map-pane .zsg-tooltip [class*='price']",
+            "xpath": "((//*[contains(@class,'selected')]//*[contains(.,'$')])[1] | (//*[contains(@class,'map')]//*[contains(@class,'tooltip') or @role='dialog']//*[contains(.,'$')])[1])",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "filtering",
+        "multi_step",
+        "long_page_navigation",
+        "map_interaction"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_type": "auth_dependent",
+      "task_name": "登录后收藏 2 套房源并在收藏列表核对数量",
+      "user_goal": "登录账户后把两套房源加入收藏，并确认收藏列表数量正确。",
+      "instruction": "使用提供的测试账号在页面右上角完成登录。登录后，在右侧结果列表中选择任意两套不同房源，分别点击卡片上的心形“Save/收藏”。随后进入“Saved homes/收藏房源”（通过顶部导航的 Saved/账户菜单进入均可），确认收藏列表中新增了这两套房源，并且收藏房源数量为 2。",
+      "constraints": [
+        "必须使用给定账号完成登录（email+password 或 username/email 以页面支持为准）",
+        "必须收藏两套不同的房源（2 次不同卡片的心形按钮）",
+        "必须进入 Saved homes/收藏列表页面或面板进行核对",
+        "收藏列表中的房源数量必须为 2（明确数值信号）"
+      ],
+      "preconditions": [
+        "初始为未登录状态",
+        "页面顶部右上角存在 Sign in/Log in 入口"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "页面右上角“Sign in/Log in”入口",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "登录弹窗/页面中的 Email/Username 输入框",
+          "value": "test_user_001@example.com"
+        },
+        {
+          "action": "type",
+          "target_description": "登录弹窗/页面中的 Password 输入框",
+          "value": "P@ssw0rd!001"
+        },
+        {
+          "action": "click",
+          "target_description": "登录表单的“Sign in/Log in”提交按钮",
+          "value": null
+        },
+        {
+          "action": "scroll",
+          "target_description": "右侧结果列表滚动到可同时看到多张房源卡片的位置",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "第一套房源卡片上的心形“Save/收藏”按钮",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "第二套不同房源卡片上的心形“Save/收藏”按钮",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "顶部导航中的“Saved homes/已保存/收藏”入口（或账户菜单中同名入口）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "页面呈现为已登录状态（右上角出现账户菜单/头像/用户名，且不再显示“Sign in”）",
+        "Saved homes/收藏页面或面板中显示收藏数量为 2（例如计数徽标“2”或列表中可见恰好 2 个房源条目）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Saved",
+          "Saved homes",
+          "2"
+        ],
+        "layout_assertions": [
+          "右上角账户区域从“Sign in”变为头像/账户菜单",
+          "收藏列表区域可见且包含两条房源卡片/条目"
+        ],
+        "selector_strategy": [
+          "优先定位顶部账户区的登录前后差异（Sign in 文本消失、出现用户菜单）",
+          "定位 Saved homes 页面标题与计数徽标",
+          "统计收藏列表容器下的房源条目数量"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证已登录（Sign in 消失/账户菜单出现）",
+            "css": "header a[href*='login'], header button[aria-label*='Account'], header img[alt*='profile']",
+            "xpath": "//*[self::header]//*[contains(.,'Sign in') or contains(@aria-label,'Account') or contains(@alt,'profile')]",
+            "aria": "Account"
+          },
+          {
+            "purpose": "验证收藏数量为 2",
+            "css": "[data-testid*='saved'] .count, .saved-homes-count, .saved-home-card",
+            "xpath": "//*[contains(.,'Saved')]/following::*[contains(.,'2')][1]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "very_hard",
+      "coverage_tags": [
+        "auth",
+        "multi_step",
+        "decision_making",
+        "long_page_navigation"
+      ]
+    }
+  ]
+}

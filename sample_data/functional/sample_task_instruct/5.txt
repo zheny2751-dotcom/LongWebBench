@@ -1,0 +1,73 @@
+{
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_name": "购房：在指定预算内找到最低价并用“最低价”反向收敛筛选",
+      "user_goal": "在指定区域和预算内找到最低价的合规房源，并把筛选最大价格精确设置为该最低价以验证选择。",
+      "instruction": "从首页顶部的搜索区进入买房结果页：搜索新加坡 Bishan（或同名规划区/地铁站均可），切换为 Buy（购买）并筛选为 Condo/Apartment（或等价的公寓类），卧室数选择 2 Bedrooms。将最大总价设置为 1500000（S$），并将排序切换为“Price: Low to High”。在结果列表中读取第一条房源的价格（它应为当前筛选下最低价），然后把“最大价格”进一步精确改成你刚读取到的这个最低价（保持其它筛选不变）并再次应用筛选。最后打开筛选收敛后的第一条房源详情页，确认其价格与刚才设定的最大价格一致且卧室数为 2。",
+      "constraints": [
+        "地点：Bishan（搜索框中输入并进入结果页即可）",
+        "交易类型：Buy",
+        "房产类型：Condo/Apartment（公寓类）",
+        "卧室数：2 Bedrooms",
+        "初始最大价格：1500000（S$）",
+        "排序：Price: Low to High",
+        "二次收敛：将最大价格精确设置为排序后第一条房源的价格数值（S$）"
+      ],
+      "preconditions": [
+        "未登录状态可完成（不要求收藏/下单）"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_name": "估值：用“Find your property value instantly”生成估值并把区间转成均值",
+      "user_goal": "为一个指定邮编的房产生成估值区间，并计算该区间的均值作为你的最终结果。",
+      "instruction": "在首页向下滚动找到“Find your property value instantly”（估值）模块。按模块要求输入指定邮编 560123，并选择一个可选的房产类型（如果有 HDB/Condo 等选项，优先选择 HDB；若必须选择户型/房间数，则选择 3-room；如果字段不存在则跳过该子项）。提交后页面会展示一个估值区间（例如 S$A - S$B）。请计算区间均值 M=(A+B)/2，并确保你能在页面上同时指认出 A 和 B（估值区间文本），以及你选择的邮编 560123 仍保留在输入框中。",
+      "constraints": [
+        "邮编/地址输入：560123",
+        "房产类型：优先 HDB（若存在该选项）；否则选择任意可用类型并在结果中保持一致",
+        "若需要房型：选择 3-room（若存在该选项）",
+        "必须从页面提取估值下限 A 与上限 B，并计算均值 M=(A+B)/2"
+      ],
+      "preconditions": [
+        "未登录状态可完成"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_name": "视频房源：从“Listings with videos”进入列表并用最低租金收敛筛选",
+      "user_goal": "在带视频的租房列表中找到最低租金房源，并用最低租金把筛选上限精确锁定以验证结果。",
+      "instruction": "从首页滚动到“Listings with videos”模块，点击该模块的“See all / View all”进入完整视频房源列表。将交易类型切换为 Rent（若列表页可切换），并设置 Bedrooms=1（或 Studio/1 bed 中最接近 1 卧的选项）。将排序设置为“Price: Low to High”。读取列表第一条的月租价格（记为 R_min）。然后将 Max rent（最大月租）精确设置为 R_min 并应用筛选，使列表被收敛到最低租金范围。最后打开收敛后的第一条房源详情页，确认其月租=R_min 且卧室信息为 1（或 Studio/1 bed）。",
+      "constraints": [
+        "入口必须从首页“Listings with videos”模块进入（非从顶部导航直接跳）",
+        "交易类型：Rent",
+        "卧室：1 Bedroom（或等价：1 bed / Studio 仅在无 1 bed 时可用）",
+        "排序：Price: Low to High",
+        "二次收敛：Max rent 精确设置为 R_min（第一条最低月租）"
+      ],
+      "preconditions": [
+        "未登录状态可完成"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_name": "登录后收藏：将一个房源加入 Shortlist 并在 Shortlist 列表确认数量=1",
+      "user_goal": "登录账号后收藏一个房源，并在个人 Shortlist 中确认收藏成功且数量正确。",
+      "instruction": "使用页面右上角的登录入口登录提供的账号。登录成功后，从首页“Popular listings”（或“Listings found only on 99”）任意进入一个房源详情页。将该房源加入 Shortlist/Favourites（收藏/心愿单）。随后打开账户菜单中的 Shortlist（或 Saved homes/Favourites）页面，确认该房源出现在列表中，并且 Shortlist 计数为 1（若页面显示总数/徽标数字）。如果默认已有收藏，请先清空到 0，再重复收藏一次以保证最终计数为 1。",
+      "constraints": [
+        "必须使用账号 test_user_001 登录",
+        "最终 Shortlist 中仅保留 1 个房源（计数=1）",
+        "Shortlist 列表中必须可见你刚收藏的房源标题或项目名（与详情页一致）"
+      ],
+      "preconditions": [
+        "页面右上角可见 Sign in/Log in/Sign up 等账户入口",
+        "允许使用提供的虚拟账号进行登录"
+      ]
+    }
+  ]
+}

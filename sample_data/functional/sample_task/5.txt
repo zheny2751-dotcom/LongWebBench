@@ -1,0 +1,446 @@
+{
+  "page_summary": {
+    "site_or_product": "99.co 房产平台（新加坡）",
+    "page_type": "比较平台",
+    "primary_modules": [
+      "顶部导航栏（Buy/Rent/New Launches 等入口）与账户入口区",
+      "Hero 搜索区（地点/关键词搜索框 + 搜索按钮）",
+      "Featured projects（精选楼盘项目卡片）",
+      "Find your home by keyword（关键词快捷入口/标签）",
+      "Popular projects（热门项目横向列表）",
+      "Find your property value instantly（房产估值/即时报价表单）",
+      "Listings with videos（带视频的房源列表）",
+      "Popular listings（热门房源列表）",
+      "Featured stories / Other reads（文章内容区）",
+      "Listings found only on 99（平台独家房源列表）",
+      "Latest New Launches（最新开盘/新项目列表）",
+      "Footer（全站链接集合）"
+    ],
+    "notable_interactives": [
+      "全站搜索框（地点/关键词输入、Buy/Rent/类型切换、Search 按钮）",
+      "项目/房源卡片可点击进入详情页",
+      "列表页筛选（价格区间、房型/卧室数、房产类型、视频筛选等）",
+      "列表页排序（如 Price low to high / Newest 等）",
+      "估值模块表单（地址/邮编输入、房产类型选择、提交估值）",
+      "See all / View all 等跳转按钮",
+      "收藏/Shortlist（可能在卡片或详情页出现）"
+    ],
+    "auth_visible": true,
+    "auth_evidence": [
+      "页面右上角可见登录/注册相关入口（如 Sign in / Log in / Sign up）"
+    ]
+  },
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_type": "mixed",
+      "task_name": "购房：在指定预算内找到最低价并用“最低价”反向收敛筛选",
+      "user_goal": "在指定区域和预算内找到最低价的合规房源，并把筛选最大价格精确设置为该最低价以验证选择。",
+      "instruction": "从首页顶部的搜索区进入买房结果页：搜索新加坡 Bishan（或同名规划区/地铁站均可），切换为 Buy（购买）并筛选为 Condo/Apartment（或等价的公寓类），卧室数选择 2 Bedrooms。将最大总价设置为 1500000（S$），并将排序切换为“Price: Low to High”。在结果列表中读取第一条房源的价格（它应为当前筛选下最低价），然后把“最大价格”进一步精确改成你刚读取到的这个最低价（保持其它筛选不变）并再次应用筛选。最后打开筛选收敛后的第一条房源详情页，确认其价格与刚才设定的最大价格一致且卧室数为 2。",
+      "constraints": [
+        "地点：Bishan（搜索框中输入并进入结果页即可）",
+        "交易类型：Buy",
+        "房产类型：Condo/Apartment（公寓类）",
+        "卧室数：2 Bedrooms",
+        "初始最大价格：1500000（S$）",
+        "排序：Price: Low to High",
+        "二次收敛：将最大价格精确设置为排序后第一条房源的价格数值（S$）"
+      ],
+      "preconditions": [
+        "未登录状态可完成（不要求收藏/下单）"
+      ],
+      "steps": [
+        {
+          "action": "type",
+          "target_description": "页面顶部 Hero 区域的主搜索框（Find Your Ideal Home on 99.co）",
+          "value": "Bishan"
+        },
+        {
+          "action": "select",
+          "target_description": "搜索框附近的交易类型切换（Buy/Rent）",
+          "value": "Buy"
+        },
+        {
+          "action": "click",
+          "target_description": "Search 按钮（位于主搜索框右侧）",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "结果页筛选：Property type（房产类型）",
+          "value": "Condo/Apartment"
+        },
+        {
+          "action": "select",
+          "target_description": "结果页筛选：Bedrooms（卧室数）",
+          "value": "2"
+        },
+        {
+          "action": "type",
+          "target_description": "结果页筛选：Max price（最大价格）输入框",
+          "value": "1500000"
+        },
+        {
+          "action": "select",
+          "target_description": "结果页排序下拉（Sort）",
+          "value": "Price: Low to High"
+        },
+        {
+          "action": "compare",
+          "target_description": "读取排序后第一条房源卡片上的价格（S$），记为 P_min",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "结果页筛选：将 Max price（最大价格）精确改为 P_min",
+          "value": "P_min"
+        },
+        {
+          "action": "click",
+          "target_description": "结果列表第一条房源卡片（收敛筛选后）进入详情页",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "结果页的筛选状态可见并包含：Bedrooms=2 且 Max price=（你读取到的 P_min 数值，S$）",
+        "房源详情页中显示的挂牌总价（S$）= P_min，且详情页的卧室数为 2（或等价字段：2 bed / 2 bedrooms）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Bishan",
+          "2 bed",
+          "Price: Low to High",
+          "Max price",
+          "1500000",
+          "P_min（以页面实际显示的 S$ 数值为准）"
+        ],
+        "layout_assertions": [
+          "结果页筛选栏/筛选 chips 中出现 Bedrooms=2 与 Max price=P_min",
+          "详情页价格区块与卧室信息区块同时可见"
+        ],
+        "selector_strategy": [
+          "优先定位结果页筛选 chips/已选条件摘要（含 Bedrooms/Price）",
+          "其次定位排序下拉的当前值文本",
+          "最后定位详情页的价格主标题与 bed/bath 图标行"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证结果页已选筛选条件（含 Bedrooms 与 Max price）",
+            "css": null,
+            "xpath": "//*[contains(@class,'chip') or contains(@class,'filter')][contains(.,'Bed') or contains(.,'Bedroom') or contains(.,'Max') or contains(.,'Price')]",
+            "aria": null
+          },
+          {
+            "purpose": "验证详情页主价格",
+            "css": null,
+            "xpath": "//*[self::h1 or self::h2 or contains(@class,'price')][contains(.,'S$') or contains(.,'$')]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "filtering",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_type": "configuration",
+      "task_name": "估值：用“Find your property value instantly”生成估值并把区间转成均值",
+      "user_goal": "为一个指定邮编的房产生成估值区间，并计算该区间的均值作为你的最终结果。",
+      "instruction": "在首页向下滚动找到“Find your property value instantly”（估值）模块。按模块要求输入指定邮编 560123，并选择一个可选的房产类型（如果有 HDB/Condo 等选项，优先选择 HDB；若必须选择户型/房间数，则选择 3-room；如果字段不存在则跳过该子项）。提交后页面会展示一个估值区间（例如 S$A - S$B）。请计算区间均值 M=(A+B)/2，并确保你能在页面上同时指认出 A 和 B（估值区间文本），以及你选择的邮编 560123 仍保留在输入框中。",
+      "constraints": [
+        "邮编/地址输入：560123",
+        "房产类型：优先 HDB（若存在该选项）；否则选择任意可用类型并在结果中保持一致",
+        "若需要房型：选择 3-room（若存在该选项）",
+        "必须从页面提取估值下限 A 与上限 B，并计算均值 M=(A+B)/2"
+      ],
+      "preconditions": [
+        "未登录状态可完成"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动到“Find your property value instantly”估值模块",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "估值模块的地址/邮编输入框",
+          "value": "560123"
+        },
+        {
+          "action": "select",
+          "target_description": "估值模块的房产类型选择（如 HDB/Condo/Landed 等；若存在）",
+          "value": "HDB"
+        },
+        {
+          "action": "select",
+          "target_description": "估值模块的户型/房间数选择（若存在）",
+          "value": "3-room"
+        },
+        {
+          "action": "click",
+          "target_description": "估值模块的提交按钮（如 Get estimate / Check value / Get property value）",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "从结果中读取估值区间下限 A 与上限 B（S$），并计算均值 M=(A+B)/2",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "估值结果区域明确显示一个货币区间：S$A 到 S$B（A 与 B 为可解析数字），且输入框仍显示 560123",
+        "均值计算满足：M=(A+B)/2（以货币数值计算；允许四舍五入到最接近的 1 元），并且 A、B、M 三个数值均可从任务日志/输出中复核（A、B 来自页面，M 来自计算）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Find your property value instantly",
+          "560123",
+          "S$",
+          "-（区间分隔符，如 “to” 或 “-”）"
+        ],
+        "layout_assertions": [
+          "估值模块提交后出现结果文本块（包含 S$A 与 S$B）",
+          "地址/邮编输入框保持为 560123（未被清空）"
+        ],
+        "selector_strategy": [
+          "优先定位估值模块标题附近的结果容器（紧邻按钮下方）",
+          "其次通过包含 'S$' 的文本节点定位区间",
+          "最后使用表单输入框的 placeholder/label 文本定位邮编输入"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证估值区间结果文本（含 A 与 B）",
+            "css": null,
+            "xpath": "//*[contains(.,'Find your property value')]/following::*[contains(.,'S$')][1]",
+            "aria": null
+          },
+          {
+            "purpose": "验证邮编输入框的值为 560123",
+            "css": "input",
+            "xpath": null,
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "coverage_tags": [
+        "multi_step",
+        "long_page_navigation",
+        "information_verification",
+        "decision_making"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_type": "selection",
+      "task_name": "视频房源：从“Listings with videos”进入列表并用最低租金收敛筛选",
+      "user_goal": "在带视频的租房列表中找到最低租金房源，并用最低租金把筛选上限精确锁定以验证结果。",
+      "instruction": "从首页滚动到“Listings with videos”模块，点击该模块的“See all / View all”进入完整视频房源列表。将交易类型切换为 Rent（若列表页可切换），并设置 Bedrooms=1（或 Studio/1 bed 中最接近 1 卧的选项）。将排序设置为“Price: Low to High”。读取列表第一条的月租价格（记为 R_min）。然后将 Max rent（最大月租）精确设置为 R_min 并应用筛选，使列表被收敛到最低租金范围。最后打开收敛后的第一条房源详情页，确认其月租=R_min 且卧室信息为 1（或 Studio/1 bed）。",
+      "constraints": [
+        "入口必须从首页“Listings with videos”模块进入（非从顶部导航直接跳）",
+        "交易类型：Rent",
+        "卧室：1 Bedroom（或等价：1 bed / Studio 仅在无 1 bed 时可用）",
+        "排序：Price: Low to High",
+        "二次收敛：Max rent 精确设置为 R_min（第一条最低月租）"
+      ],
+      "preconditions": [
+        "未登录状态可完成"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动到“Listings with videos”模块",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "“Listings with videos”模块右侧的 See all / View all 链接",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "列表页交易类型切换（Buy/Rent）或 Rent 筛选项",
+          "value": "Rent"
+        },
+        {
+          "action": "select",
+          "target_description": "列表页筛选：Bedrooms（卧室数）",
+          "value": "1"
+        },
+        {
+          "action": "select",
+          "target_description": "列表页排序下拉（Sort）",
+          "value": "Price: Low to High"
+        },
+        {
+          "action": "compare",
+          "target_description": "读取排序后第一条房源卡片月租价格，记为 R_min（例如 S$2800/mo）",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "列表页筛选：Max rent（最大月租）输入框，将其精确设置为 R_min（仅输入数字部分）",
+          "value": "R_min"
+        },
+        {
+          "action": "click",
+          "target_description": "收敛筛选后列表第一条房源卡片，进入详情页",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "列表页筛选摘要/筛选 chips 显示 Bedrooms=1 且 Max rent=R_min（R_min 为从第一条读取到的最低月租数字）",
+        "房源详情页显示月租价格（S$/mo）=R_min，且 bed 字段为 1（或 Studio/1 bed 的等价展示）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Listings with videos",
+          "Rent",
+          "Price: Low to High",
+          "Max rent",
+          "S$",
+          "R_min（以页面实际显示为准）"
+        ],
+        "layout_assertions": [
+          "从首页模块进入的列表页存在视频标识/视频标签（如 video / play 图标）",
+          "详情页的价格与 bed 信息在首屏或关键信息区块可见"
+        ],
+        "selector_strategy": [
+          "优先定位列表页筛选 chips（包含 Rent/Bed/Max rent）",
+          "其次定位第一条卡片的租金文本（含 S$ 与 /mo 或 per month）",
+          "最后定位详情页主价格与 bed 行"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证列表页 Max rent 与 Bedrooms 的已选条件",
+            "css": null,
+            "xpath": "//*[contains(@class,'chip') or contains(@class,'filter')][contains(.,'rent') or contains(.,'Rent') or contains(.,'Bed') or contains(.,'Max')]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "filtering",
+        "multi_step",
+        "long_page_navigation",
+        "decision_making"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_type": "auth_dependent",
+      "task_name": "登录后收藏：将一个房源加入 Shortlist 并在 Shortlist 列表确认数量=1",
+      "user_goal": "登录账号后收藏一个房源，并在个人 Shortlist 中确认收藏成功且数量正确。",
+      "instruction": "使用页面右上角的登录入口登录提供的账号。登录成功后，从首页“Popular listings”（或“Listings found only on 99”）任意进入一个房源详情页。将该房源加入 Shortlist/Favourites（收藏/心愿单）。随后打开账户菜单中的 Shortlist（或 Saved homes/Favourites）页面，确认该房源出现在列表中，并且 Shortlist 计数为 1（若页面显示总数/徽标数字）。如果默认已有收藏，请先清空到 0，再重复收藏一次以保证最终计数为 1。",
+      "constraints": [
+        "必须使用账号 test_user_001 登录",
+        "最终 Shortlist 中仅保留 1 个房源（计数=1）",
+        "Shortlist 列表中必须可见你刚收藏的房源标题或项目名（与详情页一致）"
+      ],
+      "preconditions": [
+        "页面右上角可见 Sign in/Log in/Sign up 等账户入口",
+        "允许使用提供的虚拟账号进行登录"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "页面右上角的 Log in / Sign in 入口",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "登录表单的邮箱/用户名输入框",
+          "value": "test_user_001@example.com"
+        },
+        {
+          "action": "type",
+          "target_description": "登录表单的密码输入框",
+          "value": "P@ssw0rd!001"
+        },
+        {
+          "action": "click",
+          "target_description": "登录表单提交按钮（Log in / Sign in）",
+          "value": null
+        },
+        {
+          "action": "scroll",
+          "target_description": "回到首页内容区并滚动到 Popular listings（或 Listings found only on 99）模块",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "任意一个房源卡片进入详情页（记录房源标题/名称为 L_name）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "详情页的 Shortlist / Save / Favourite（收藏按钮，通常为心形图标）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "右上角账户菜单（头像/用户名）中的 Shortlist / Saved homes / Favourites 入口",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "若 Shortlist 非空，移除多余收藏直至计数为 0；然后再次确保只收藏 L_name 一个，最终计数为 1",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "页面头部显示已登录状态（可见用户名 test_user_001 或账户菜单/头像，且不再显示 Log in 入口）",
+        "Shortlist/Saved 页面显示收藏计数为 1（徽标数字或列表总数文本），且列表中包含你收藏的房源名称 L_name"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "test_user_001",
+          "Shortlist（或 Saved / Favourites）",
+          "1"
+        ],
+        "layout_assertions": [
+          "头部区域由“Log in/Sign up”切换为用户菜单/头像",
+          "Shortlist 列表出现至少一张房源卡片且仅一张（或计数显示为 1）"
+        ],
+        "selector_strategy": [
+          "优先定位头部账户区域（包含用户名或头像按钮）",
+          "其次定位 Shortlist 页面上的计数徽标/标题中的数字",
+          "最后用列表第一项标题文本与详情页标题比对"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证已登录用户标识（用户名或账户菜单）",
+            "css": null,
+            "xpath": "//*[contains(@class,'user') or contains(@class,'account') or contains(.,'test_user_001')]",
+            "aria": null
+          },
+          {
+            "purpose": "验证 Shortlist 计数为 1",
+            "css": null,
+            "xpath": "//*[contains(.,'Shortlist') or contains(.,'Saved') or contains(.,'Favourites')][contains(.,'1')]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "very_hard",
+      "coverage_tags": [
+        "auth",
+        "multi_step",
+        "long_page_navigation",
+        "decision_making"
+      ]
+    }
+  ]
+}

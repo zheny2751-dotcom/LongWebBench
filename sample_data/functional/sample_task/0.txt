@@ -1,0 +1,383 @@
+{
+  "page_summary": {
+    "site_or_product": "Trulia 房地产平台首页（可按 Buy / Rent / Sold 搜索并浏览城市与新上架房源）",
+    "page_type": "旅游 | 比较平台 | 其他",
+    "primary_modules": [
+      "顶部导航（Buy / Rent / Mortgage、Saved Homes、Saved Searches、Sign up or Log in）",
+      "首页主视觉搜索区（Buy/Rent/Sold 选项卡 + 城市输入框 + 搜索按钮）",
+      "Explore homes on Trulia 城市卡片区（多城市 View Homes）",
+      "Newly listed homes in Seattle 房源卡片列表（价格、户型、地址、收藏心形按钮）",
+      "Newly listed rentals in Seattle 租房卡片列表（租金/区间、地址、收藏心形按钮）",
+      "See how Trulia can help 功能入口（Find a home / Find a rental / Learn more）",
+      "底部 Check out a neighborhood 搜索框 + 页脚链接区"
+    ],
+    "notable_interactives": [
+      "Buy/Rent/Sold 选项卡切换",
+      "城市/区域搜索输入框与搜索按钮",
+      "城市卡片的 View Homes 跳转",
+      "房源/租房卡片点击进入详情",
+      "房源卡片心形收藏按钮（Saved Homes）",
+      "Sign up or Log in 登录入口"
+    ],
+    "auth_visible": true,
+    "auth_evidence": [
+      "页面右上角可见“Sign up or Log in”入口",
+      "页面右上角可见“Saved Homes / Saved Searches”与账户行为相关入口"
+    ]
+  },
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_type": "selection",
+      "task_name": "从 Seattle 新上架房源中找到最低价并打开详情确认关键信息",
+      "user_goal": "在首页的 Seattle 新上架房源里找到价格最低的那套，并在详情页确认其价格与地址。",
+      "instruction": "在首页向下滚动到“Newly listed homes in Seattle”板块，比较所有可见房源卡片的标价（包含“Est.”的估价卡片也算在内），找出最低价的那套房源并点击进入详情页。在详情页确认价格与地址文本与所选最低价房源一致。",
+      "constraints": [
+        "必须从“Newly listed homes in Seattle”板块的可见卡片中比较得出最低价",
+        "最低价房源应为带“AUCTION”标签且价格为“Est. $193,900”",
+        "详情页必须能看到与该房源一致的价格数值与地址（街道门牌 + 城市州邮编）"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "从给定截图对应的首页顶部开始"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动到标题为“Newly listed homes in Seattle”的房源列表区",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在该列表中对所有可见房源卡片的价格进行比较，包含“$375,000 / $685,000 / Est. $193,900 / $315,000 / $730,000 / $2,499,999 / $420,000 / $750,000 / $830,000”等",
+          "value": "选出最低价：Est. $193,900（AUCTION）"
+        },
+        {
+          "action": "click",
+          "target_description": "点击带“AUCTION”标签且显示“Est. $193,900”的房源卡片（卡片上还显示地址行，包含“101 SW 119th St #306”）进入详情页",
+          "value": null
+        },
+        {
+          "action": "information_verification",
+          "target_description": "在房源详情页的价格区域与地址区域核对是否与所选卡片一致",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "详情页价格位置可见并包含数值“$193,900”（允许带“Est.”前缀）",
+        "详情页地址区域可见并包含“101 SW 119th St #306”以及“Seattle, WA 98146”"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Est. $193,900",
+          "101 SW 119th St #306",
+          "Seattle, WA 98146"
+        ],
+        "layout_assertions": [
+          "已从首页列表跳转到单一房源详情页（出现更大的标题/价格/地址汇总区）"
+        ],
+        "selector_strategy": [
+          "优先定位详情页顶部的价格展示区域（通常为最大字号的$金额）与地址标题行",
+          "其次使用包含地址片段的文本定位（如“101 SW 119th”）",
+          "最后使用结构化 XPath 定位主内容区域内的首个价格元素"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "详情页价格文本",
+            "css": "[data-testid*='price'], [class*='price'], h1:has-text('$')",
+            "xpath": "//*[contains(text(),'$193,900') or contains(text(),'Est. $193,900')]",
+            "aria": null
+          },
+          {
+            "purpose": "详情页地址文本",
+            "css": "[data-testid*='address'], [class*='address']",
+            "xpath": "//*[contains(text(),'101 SW 119th') and contains(text(),'Seattle') and contains(text(),'98146')]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "coverage_tags": [
+        "filtering",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_type": "mixed",
+      "task_name": "计算 Seattle 新上架房源最高价与最低价差值并用作搜索最大预算",
+      "user_goal": "用首页可见的新上架房源价格计算预算差值，并把该差值作为买房搜索的最大价格过滤条件。",
+      "instruction": "在首页的“Newly listed homes in Seattle”板块中找出可见房源的最高价与最低价（最低价为 AUCTION 的 Est. $193,900；最高价为 $2,499,999），计算两者差值，并回到页面顶部的 Buy 搜索框，搜索 Seattle, WA。在搜索结果页（或搜索后的过滤区）把“最大价格（Max price）”设置为你计算出的差值，确保页面上能看到已应用的最大价格数值。",
+      "constraints": [
+        "最高价必须取自首页该板块中标价为“$2,499,999”的卡片",
+        "最低价必须取自首页该板块中标价为“Est. $193,900”的 AUCTION 卡片",
+        "必须计算差值：2,499,999 - 193,900 = 2,306,099",
+        "最终必须在搜索/过滤条件中出现并可见“Max price $2,306,099”（或等价的数字格式 2306099）"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "从给定截图对应的首页开始"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "滚动到“Newly listed homes in Seattle”板块并找到最高价与最低价房源卡片",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "读取并比较该板块可见卡片价格，确认最高价为“$2,499,999”、最低价为“Est. $193,900”，并计算差值",
+          "value": "差值=2,306,099"
+        },
+        {
+          "action": "scroll",
+          "target_description": "滚动回页面顶部主视觉搜索区（含 Buy/Rent/Sold 选项卡与城市输入框）",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "在主视觉搜索区确保选择“Buy”选项卡",
+          "value": "Buy"
+        },
+        {
+          "action": "type",
+          "target_description": "在城市搜索输入框中输入位置",
+          "value": "Seattle, WA"
+        },
+        {
+          "action": "click",
+          "target_description": "点击搜索按钮（放大镜按钮）进入买房搜索结果/列表页",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "在搜索结果页的价格过滤器中，将 Max price（最高价）输入为计算出的差值",
+          "value": "2306099"
+        },
+        {
+          "action": "click",
+          "target_description": "应用/确认价格过滤（例如点击 Apply/Done，或关闭下拉使过滤生效）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "搜索结果页可见已应用的价格过滤条件，包含“Max price $2,306,099”（或“2306099”且带$格式）",
+        "搜索结果页位置/标题区域可见“Seattle, WA”（表明过滤应用在该城市搜索上）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "$2,306,099",
+          "2306099",
+          "Seattle, WA"
+        ],
+        "layout_assertions": [
+          "从首页跳转到搜索结果页（出现筛选栏/过滤器/结果列表）",
+          "价格过滤器处于已应用状态（出现 filter chip/已选值展示）"
+        ],
+        "selector_strategy": [
+          "优先在结果页顶部的筛选条件 chips/条形筛选栏中查找包含“Max price”或金额的已选条件",
+          "其次定位价格下拉/输入框的当前值属性（value）",
+          "最后用 XPath 搜索全页包含“2,306,099”或“2306099”的文本节点"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "结果页已应用的最大价格筛选条件（chip/标签）",
+            "css": "[data-testid*='filter'], [class*='filter'], [class*='chip']",
+            "xpath": "//*[contains(.,'2,306,099') or contains(.,'2306099')]",
+            "aria": null
+          },
+          {
+            "purpose": "结果页位置标题/搜索位置展示",
+            "css": "[data-testid*='location'], [class*='location'], h1, h2",
+            "xpath": "//*[contains(.,'Seattle, WA')]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "filtering",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_type": "auth_dependent",
+      "task_name": "登录后收藏 Seattle 新上架租房中最低月租的房源并在 Saved Homes 验证",
+      "user_goal": "登录账户并把首页 Seattle 新上架租房里最低月租的那套加入收藏，最后在 Saved Homes 里确认收藏成功。",
+      "instruction": "使用页面右上角的“Sign up or Log in”登录提供的测试账号。登录成功后，滚动到“Newly listed rentals in Seattle”板块，找出所有可见且有明确月租数字的卡片中最低月租的房源（忽略“Contact for price”），点击该卡片的心形收藏按钮。然后打开顶部的“Saved Homes”，确认该租房条目出现在收藏列表中，并能看到其价格为“$1,250/mo”。",
+      "constraints": [
+        "必须先完成登录（使用给定账号）",
+        "在“Newly listed rentals in Seattle”中，最低明确月租应为“$1,250/mo”",
+        "必须通过心形按钮完成收藏",
+        "必须在 Saved Homes 列表中可见该条目与价格“$1,250/mo”作为验证信号"
+      ],
+      "preconditions": [
+        "起始为未登录状态",
+        "从给定截图对应的首页开始"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "点击页面右上角“Sign up or Log in”入口",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "在登录表单中输入邮箱或用户名字段",
+          "value": "test_user_001@example.com"
+        },
+        {
+          "action": "type",
+          "target_description": "在登录表单中输入密码字段",
+          "value": "P@ssw0rd!001"
+        },
+        {
+          "action": "click",
+          "target_description": "点击登录/Sign in 按钮提交",
+          "value": null
+        },
+        {
+          "action": "scroll",
+          "target_description": "登录后滚动到“Newly listed rentals in Seattle”板块",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在该板块中比较所有带数字月租的租房卡片价格（忽略“Contact for price”），确认最低为“$1,250/mo”",
+          "value": "$1,250/mo"
+        },
+        {
+          "action": "click",
+          "target_description": "在“$1,250/mo”租房卡片上点击心形收藏按钮（heart）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "点击页面顶部导航中的“Saved Homes”进入收藏列表",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "Saved Homes 页面/面板中出现包含“$1,250/mo”的收藏条目",
+        "收藏条目数量/状态可观察为已收藏（例如心形为实心/出现“Saved”状态，或列表中至少 1 条且包含 $1,250/mo）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Saved Homes",
+          "$1,250/mo"
+        ],
+        "layout_assertions": [
+          "顶部导航显示为登录态（例如出现账户菜单/头像，或“Sign up or Log in”不再显示）",
+          "Saved Homes 列表中存在至少一个房源卡片，且其中一个包含 $1,250/mo"
+        ],
+        "selector_strategy": [
+          "优先在 Saved Homes 列表容器中查找包含“$1,250/mo”的条目卡片",
+          "其次定位收藏心形按钮的 pressed/selected 状态属性（aria-pressed=true 等）",
+          "最后用 XPath 全局匹配“$1,250/mo”并向上找到卡片容器"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "Saved Homes 列表中包含目标月租的条目",
+            "css": "[data-testid*='saved'], [class*='saved']",
+            "xpath": "//*[contains(.,'$1,250/mo')]",
+            "aria": null
+          },
+          {
+            "purpose": "导航栏 Saved Homes 入口",
+            "css": "a:has-text('Saved Homes')",
+            "xpath": "//a[contains(.,'Saved Homes')]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "filtering",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_type": "comparison",
+      "task_name": "在 Seattle 新上架租房中找出“租金区间跨度最小”的房源并打开详情验证区间",
+      "user_goal": "在首页的 Seattle 新上架租房里，找到租金区间（min-max）差值最小的房源并确认其租金区间。",
+      "instruction": "滚动到“Newly listed rentals in Seattle”板块，只在带有租金区间格式“$A - $B/mo”的卡片中进行比较（忽略单一价格与 Contact for price）。分别计算每张区间卡片的跨度 B-A，找出跨度最小的那张并点击进入详情页。在详情页确认该房源仍显示相同的租金区间数值。",
+      "constraints": [
+        "只比较带区间的卡片：例如“$1,750 - $2,200/mo”、“$1,595 - $2,375/mo”、“$1,525 - $1,765/mo”",
+        "必须计算跨度：450、780、240，并选择跨度最小的 240",
+        "最终打开的应是“$1,525 - $1,765/mo”的房源详情"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "从给定截图对应的首页开始"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动到“Newly listed rentals in Seattle”板块",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在带区间的租房卡片中读取并计算跨度：$1,750-$2,200（450）、$1,595-$2,375（780）、$1,525-$1,765（240），选出最小跨度对应卡片",
+          "value": "选择 $1,525 - $1,765/mo（跨度 240）"
+        },
+        {
+          "action": "click",
+          "target_description": "点击显示“$1,525 - $1,765/mo”的租房卡片进入详情页",
+          "value": null
+        },
+        {
+          "action": "information_verification",
+          "target_description": "在详情页核对租金展示区域是否仍显示同一租金区间（最小值与最大值）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "详情页租金区域可见并包含“$1,525”与“$1,765”（可带“/mo”与区间连接符）",
+        "详情页存在可辨识的房源标题/地址区域（证明已进入单一房源详情而非仍在首页列表）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "$1,525",
+          "$1,765"
+        ],
+        "layout_assertions": [
+          "从首页列表跳转到详情页（出现单条房源的主信息区，而非多卡片网格）"
+        ],
+        "selector_strategy": [
+          "优先定位详情页的主租金价格元素（通常字号最大且包含$）",
+          "其次用 XPath 同时包含“1,525”和“1,765”的父容器匹配",
+          "最后退化为全页文本断言并结合 URL/面包屑判断详情页"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "详情页租金区间文本",
+            "css": "[data-testid*='price'], [class*='price'], h1:has-text('$')",
+            "xpath": "//*[contains(.,'$1,525') and contains(.,'$1,765')]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "coverage_tags": [
+        "filtering",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    }
+  ]
+}

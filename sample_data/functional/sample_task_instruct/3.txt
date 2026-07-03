@@ -1,0 +1,76 @@
+{
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_name": "带预算与卧室数筛选的“待售房源”搜索并确认筛选生效",
+      "user_goal": "在 Zoopla 上按指定预算、卧室数与搜索范围找到某城市的在售房源结果页，并确认筛选条件确实被应用。",
+      "instruction": "从本页面首屏的“Property for sale”搜索框开始，搜索 Bristol 的在售房源，并把条件限定为：搜索范围 1 mile、价格区间 £200,000–£350,000、至少 2 bedrooms。执行搜索后，在结果页确认这些筛选（含数值）都已生效且可见（例如在筛选摘要/筛选 chips/URL 查询参数中）。",
+      "constraints": [
+        "交易类型必须是 for sale",
+        "地点必须是 Bristol",
+        "搜索范围必须为 1 mile（离散枚举）",
+        "最低价必须为 £200,000（数值）",
+        "最高价必须为 £350,000（数值）",
+        "卧室数必须为 2+（离散枚举/数值）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从截图所示的 Zoopla 首页开始"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_name": "用 Mortgage calculator 配置 75% LTV 并核对首付与贷款金额",
+      "user_goal": "计算并确认在指定房价与首付比例下的贷款金额与 LTV（贷款价值比）。",
+      "instruction": "在本页面向下滚动到“Work out which properties you can afford to buy（或类似购房能力工具）”区域，进入 Mortgage calculator。将房价设置为 £400,000，并把首付设置为 25%（即 £100,000）。然后确认计算器展示的贷款金额为 £300,000 且 LTV 为 75%（或等价表述）。",
+      "constraints": [
+        "Property value 必须为 £400,000（数值）",
+        "Deposit 必须为 25%（离散枚举/数值）且等价金额 £100,000（数值）",
+        "Loan amount 必须为 £300,000（数值，需由页面计算/展示或可由页面字段推导并显示）",
+        "LTV 必须为 75%（数值）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从截图所示的 Zoopla 首页开始"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_name": "从专题入口进入 Chain‑free 搜索并叠加多条件筛选与排序",
+      "user_goal": "快速找到符合“链条无依赖（chain‑free）”专题且满足预算与户型条件的房源列表，并确认筛选与排序生效。",
+      "instruction": "在本页向下找到“Buy a home faster with our time‑saving filters（或类似）”模块，点击进入 Chain free properties。然后在搜索/结果页把地点设置为 Manchester，房屋类型选 Houses，卧室至少 3，最高价 £500,000。最后把排序切到 Newest listed（或等价“最新发布”）。确认结果页同时体现 chain‑free 专题、上述数值筛选与排序状态。",
+      "constraints": [
+        "必须从 Chain free properties 专题入口进入（不是普通搜索后再手动加同名标签）",
+        "地点 Manchester（文本）",
+        "Property type=Houses（离散枚举）",
+        "Bedrooms=3+（离散枚举/数值）",
+        "Max price=£500,000（数值）",
+        "Sort=Newest listed（离散枚举）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从截图所示的 Zoopla 首页开始"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_name": "在 FAQ 手风琴中控制展开数量并验证最终展开数=2",
+      "user_goal": "快速查看多个常见购房问题的答案，并在页面上留下可验证的“最终展开状态”。",
+      "instruction": "在本页滚动到“We answer your questions about buying a house”的 FAQ 区域。依次展开前 3 个问题，使其同时处于展开状态。随后把第 2 个问题收起，最终保持仅有 2 个问题处于展开状态（第 1 与第 3 仍展开）。",
+      "constraints": [
+        "先让前 3 个 FAQ 项同时展开（数值=3）",
+        "最终展开的 FAQ 项数量必须为 2（数值=2）",
+        "最终状态中：第 1、 第 3 项为展开；第 2 项为收起（离散状态）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从截图所示的 Zoopla 首页开始"
+      ]
+    }
+  ]
+}
