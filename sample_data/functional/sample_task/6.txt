@@ -1,0 +1,496 @@
+{
+  "page_summary": {
+    "site_or_product": "ImmoScout24（德国房地产平台）",
+    "page_type": "比较平台",
+    "primary_modules": [
+      "顶部导航栏（Logo、主导航、功能入口）",
+      "首屏主横幅（核心口号 + 主要行动按钮/入口）",
+      "功能入口卡片区（如：租房/买房/评估/融资等快捷入口）",
+      "App 介绍长区块（多段功能卖点 + 项目符号列表 + App Store/Google Play 徽章）",
+      "视频/故事展示模块（嵌入式视频卡片）",
+      "社交媒体关注入口模块（多平台图标）",
+      "Aktuelle Livestreams 轮播/卡片区",
+      "News 资讯卡片区（文章卡片 + 查看更多/导航）",
+      "页脚（站点链接分组 + 可能的订阅/联系入口）"
+    ],
+    "notable_interactives": [
+      "功能入口卡片（点击进入租房/买房/评估/融资等流程页）",
+      "App Store / Google Play 跳转按钮",
+      "Livestreams 轮播切换控件（左右切换/分页点）",
+      "News 文章卡片（进入详情页）",
+      "页脚的表单/订阅入口（若存在邮箱输入+提交）"
+    ],
+    "auth_visible": false,
+    "auth_evidence": []
+  },
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_type": "mixed",
+      "task_name": "筛选租房并发送询问（含计算€/m²）",
+      "user_goal": "在指定城市和预算条件下找到最便宜的合规房源，并把计算出的每平米冷租写入询问信息后提交。",
+      "instruction": "从首页进入“租房/找房”流程，在 Berlin 搜索符合条件的可租公寓：2–3 室、冷租不高于 1500€、居住面积至少 60m²，且包含 Balkon/Terrasse（或等价阳台筛选）。在结果页按价格从低到高排序，打开排序后显示的第一套房源详情页。然后从详情页提取该房源的冷租金（Kaltmiete）和居住面积（Wohnfläche），计算 Kaltmiete/ Wohnfläche 得到 €/m²（四舍五入到 1 位小数）。最后点击“Kontakt/Anfrage（联系/询问）”并提交一条询问，在消息文本中同时写入提取到的 Kaltmiete、Wohnfläche，以及你计算出的 €/m²（以‘€/m²: <数值>’格式出现）。",
+      "constraints": [
+        "地点：Berlin（或等价的城市输入为 Berlin）",
+        "房型：Wohnung（公寓/住宅，若需要选择）",
+        "Zimmer：2 到 3（含）",
+        "Kaltmiete（冷租）上限：1500€",
+        "Wohnfläche（面积）下限：60 m²",
+        "必须启用 Balkon/Terrasse（或等价阳台筛选）",
+        "结果排序必须为价格从低到高（Preis aufsteigend / günstigste zuerst 或等价）",
+        "必须在询问/联系消息中出现你计算的 €/m² 数值（保留 1 位小数）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从该长网页首页顶部开始"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "首屏或功能入口卡片区中的“Wohnung mieten / Mieten / Suche mieten（租房）”入口",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "搜索表单中的地点输入框（Ort/PLZ/地区）",
+          "value": "Berlin"
+        },
+        {
+          "action": "select",
+          "target_description": "筛选项 Zimmer（房间数）最小值",
+          "value": "2"
+        },
+        {
+          "action": "select",
+          "target_description": "筛选项 Zimmer（房间数）最大值",
+          "value": "3"
+        },
+        {
+          "action": "type",
+          "target_description": "价格筛选 Kaltmiete 最大值输入框（max）",
+          "value": "1500"
+        },
+        {
+          "action": "type",
+          "target_description": "面积筛选 Wohnfläche 最小值输入框（min）",
+          "value": "60"
+        },
+        {
+          "action": "select",
+          "target_description": "更多筛选/特色筛选中的 Balkon/Terrasse 选项",
+          "value": "aktiviert"
+        },
+        {
+          "action": "select",
+          "target_description": "排序下拉（Sortieren）选择价格从低到高（Preis aufsteigend）",
+          "value": "Preis aufsteigend"
+        },
+        {
+          "action": "click",
+          "target_description": "排序后结果列表中的第一条房源卡片（最便宜）标题或图片区域进入详情",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在房源详情中读取 Kaltmiete（€X）与 Wohnfläche（Y m²），计算 X/Y 得到 €/m²（保留 1 位小数）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "房源详情页的“Kontakt aufnehmen / Anfrage senden（联系/发送询问）”按钮",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "联系表单中的邮箱字段（E-Mail）",
+          "value": "test_user_001@example.com"
+        },
+        {
+          "action": "type",
+          "target_description": "联系表单中的姓名字段（Name）",
+          "value": "test_user_001"
+        },
+        {
+          "action": "type",
+          "target_description": "联系表单的消息文本框（Nachricht / Nachricht an den Anbieter）",
+          "value": "Hallo, ich interessiere mich für das Inserat. Kaltmiete: €<X>, Wohnfläche: <Y> m², €/m²: <Z>."
+        },
+        {
+          "action": "click",
+          "target_description": "表单提交按钮（Senden / Anfrage senden）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "结果页筛选/已选条件（chips/摘要）中可观察到：Berlin、Zimmer 2–3、Kaltmiete max 1500、Wohnfläche min 60、Balkon/Terrasse 已启用，且排序为 Preis aufsteigend（或等价文案）",
+        "在房源详情页可观察到 Kaltmiete（€X）与 Wohnfläche（Y m²）数值，并且提交的联系消息中包含与 X/Y 计算一致的 ‘€/m²: Z’（Z 保留 1 位小数）",
+        "提交后出现可观察的发送成功信号（例如 ‘Anfrage gesendet’/‘Danke’/确认页或确认提示条）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Berlin",
+          "1500",
+          "60",
+          "2",
+          "3",
+          "Preis aufsteigend",
+          "Kaltmiete",
+          "Wohnfläche",
+          "€/m²:"
+        ],
+        "layout_assertions": [
+          "筛选条件摘要/chips 区域可见并包含上述约束",
+          "排序控件显示为价格从低到高",
+          "详情页存在价格与面积的关键字段区块（Kaltmiete、Wohnfläche）",
+          "提交后出现确认提示/确认页模块"
+        ],
+        "selector_strategy": [
+          "优先定位筛选chips/筛选摘要区域和排序下拉的可见文本",
+          "详情页优先用包含 ‘Kaltmiete’/‘Wohnfläche’ 的定义列表（dl/dt/dd）或表格行定位数值",
+          "联系表单优先通过 label 文本（E-Mail/Name/Nachricht）或 aria-label 定位输入框",
+          "提交结果优先匹配 toast/alert/confirmation 标题文本"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证排序为价格从低到高",
+            "css": "select[name*='sort'], [aria-label*='Sortieren'], [data-testid*='sort']",
+            "xpath": "//*[self::select or self::button][contains(.,'Sort') or contains(.,'Preis')]",
+            "aria": "Sortieren"
+          },
+          {
+            "purpose": "验证详情页 Kaltmiete 与 Wohnfläche",
+            "css": "dl, [data-testid*='keyfacts'], [class*='keyFacts']",
+            "xpath": "//*[contains(.,'Kaltmiete') or contains(.,'Wohnfläche')]",
+            "aria": null
+          },
+          {
+            "purpose": "验证联系消息包含 €/m²: Z",
+            "css": "textarea[name*='message'], textarea[name*='nachricht'], [aria-label*='Nachricht']",
+            "xpath": "//textarea[contains(@name,'nachricht') or contains(@name,'message') or contains(@aria-label,'Nachricht')]",
+            "aria": "Nachricht"
+          }
+        ]
+      },
+      "difficulty": "very_hard",
+      "coverage_tags": [
+        "filtering",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_type": "configuration",
+      "task_name": "融资计算：调整首付以满足月供预算并记录结果",
+      "user_goal": "用平台的融资/房贷计算器找到满足月供预算的最小首付配置，并记录最终月供与首付金额。",
+      "instruction": "从首页进入“Finanzieren / Baufinanzierung（融资/房贷）”相关入口，打开可交互的融资计算器。设定 Kaufpreis（房价）为 500000€，Sollzins/ Zinssatz（年利率）为 3.5%，并将你的目标月供预算设为 1800€（若页面没有预算字段，则以月供输出为准）。在保持房价与利率不变的情况下，逐步提高 Eigenkapital/Anzahlung（首付/自有资金），直到计算器显示的月供（Monatsrate）首次不高于 1800€。记录此时页面显示的 Eigenkapital（€E）与 Monatsrate（€R），并确保两者都在计算器摘要/结果区可见。",
+      "constraints": [
+        "Kaufpreis（房价）必须为 500000€",
+        "Zinssatz/Sollzins 必须为 3.5%",
+        "最终 Monatsrate（€R）必须 ≤ 1800€（以页面显示为准）",
+        "Eigenkapital（€E）必须为‘首次’使月供 ≤ 1800€ 的最小首付（通过逐步调节达成）",
+        "最终页面必须同时可观察到 €E 与 €R 两个数值"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从该长网页首页顶部开始"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "首页功能入口卡片区或导航中的“Finanzieren / Baufinanzierung（融资/房贷）”入口",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "融资计算器中的 Kaufpreis（房价）输入框",
+          "value": "500000"
+        },
+        {
+          "action": "type",
+          "target_description": "融资计算器中的 Zinssatz/Sollzins（年利率）输入框",
+          "value": "3.5"
+        },
+        {
+          "action": "type",
+          "target_description": "（若存在）预算输入框：Monatsrate 目标/预算（Budget / Wunschrate）",
+          "value": "1800"
+        },
+        {
+          "action": "type",
+          "target_description": "Eigenkapital/Anzahlung（首付/自有资金）输入框：先输入一个较小值用于起步（例如 50000）",
+          "value": "50000"
+        },
+        {
+          "action": "compare",
+          "target_description": "观察输出 Monatsrate（€R）；若 R>1800 则逐步增加 Eigenkapital（例如每次 +10000 或 +20000），直到首次 R≤1800，并停在该首付值",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在结果/摘要区记录最终 Eigenkapital（€E）与 Monatsrate（€R）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "计算器输入区可观察到 Kaufpreis=500000€ 且 Zinssatz=3.5%",
+        "计算器结果区可观察到 Monatsrate（€R）且 €R ≤ 1800，同时可观察到 Eigenkapital（€E）",
+        "Eigenkapital（€E）对应的结果在页面中处于最终确认状态（例如结果已更新且未处于输入焦点未提交/未计算状态）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "500000",
+          "3.5",
+          "Eigenkapital",
+          "Monatsrate",
+          "€"
+        ],
+        "layout_assertions": [
+          "同一页面/同一计算器模块中同时可见输入（Kaufpreis、Zinssatz、Eigenkapital）与输出（Monatsrate）",
+          "输出数值在调整 Eigenkapital 后发生变化并最终稳定显示"
+        ],
+        "selector_strategy": [
+          "优先定位包含 ‘Kaufpreis’/‘Eigenkapital’/‘Zinssatz’ label 的输入框",
+          "结果区优先定位包含 ‘Monatsrate’ 的文本节点附近的金额",
+          "必要时用表单区域容器（form/calculator wrapper）限定范围避免抓到其他页面金额"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证月供输出（Monatsrate）",
+            "css": "[data-testid*='rate'], [class*='rate'], [class*='monat']",
+            "xpath": "//*[contains(.,'Monatsrate')]/following::*[contains(.,'€')][1]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "configuration",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_type": "mixed",
+      "task_name": "房产估值：填写信息获取估价并发送到邮箱",
+      "user_goal": "对一套给定条件的房产进行在线估值，并把估值结果通过站内功能发送到邮箱。",
+      "instruction": "从首页进入“Immobilie bewerten（房产估值）”入口，完成估值表单：城市/邮编为 Berlin 10115；房产类型选择 Wohnung（公寓）；Wohnfläche=80 m²；Zimmer=3（若需要）；Baujahr=1995（若需要）；并选择一个合理的房屋状况（例如 Gepflegt/Good）。提交后进入结果页，读取页面显示的估值金额（€V）。然后在结果页选择‘通过邮件获取结果/Ergebnis per E-Mail’（或等价按钮），输入 test_user_001@example.com 并提交，确保出现发送/确认提示，同时估值金额 €V 仍可在页面中被观察到。",
+      "constraints": [
+        "地址/地区必须为 Berlin 10115（可分字段填写）",
+        "房产类型必须为 Wohnung（若必须选择）",
+        "Wohnfläche 必须为 80 m²",
+        "Zimmer 必须为 3（若表单要求）",
+        "Baujahr 必须为 1995（若表单要求）",
+        "必须在结果页提取估值金额 €V，并完成邮件发送动作到 test_user_001@example.com"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从该长网页首页顶部开始"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "首页功能入口卡片区中的“Immobilie bewerten（房产估值）”入口",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "估值表单：邮编/城市输入（PLZ/Ort）",
+          "value": "10115 Berlin"
+        },
+        {
+          "action": "select",
+          "target_description": "估值表单：房产类型（Objektart/Immobilientyp）",
+          "value": "Wohnung"
+        },
+        {
+          "action": "type",
+          "target_description": "估值表单：Wohnfläche（面积）输入框",
+          "value": "80"
+        },
+        {
+          "action": "type",
+          "target_description": "估值表单：Zimmer（房间数）输入框或下拉",
+          "value": "3"
+        },
+        {
+          "action": "type",
+          "target_description": "估值表单：Baujahr（建造年份）输入框",
+          "value": "1995"
+        },
+        {
+          "action": "select",
+          "target_description": "估值表单：Zustand（房屋状况）下拉",
+          "value": "Gepflegt"
+        },
+        {
+          "action": "click",
+          "target_description": "提交估值按钮（Bewerten / Ergebnis anzeigen / Weiter）",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在估值结果页读取估值金额（€V）并确认其在结果摘要区可见",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "结果页的“Ergebnis per E-Mail / per Mail senden（邮件发送结果）”按钮/入口",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "邮件发送弹窗/表单中的邮箱输入框",
+          "value": "test_user_001@example.com"
+        },
+        {
+          "action": "click",
+          "target_description": "确认发送按钮（Senden / Abschicken / Jetzt per E-Mail）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "结果页可观察到估值金额（€V，明确的欧元数值）以及与输入条件相关的摘要（至少包含 10115 Berlin 与 80 m² 或等价字段）",
+        "邮件发送流程成功：出现确认提示（例如 ‘gesendet’/‘Bestätigung’/‘Danke’）且目标邮箱为 test_user_001@example.com（邮箱在确认信息或回显中可验证）",
+        "估值金额 €V 在发送后仍可通过结果页/确认页的结果摘要区被观察到"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "10115",
+          "Berlin",
+          "80",
+          "m²",
+          "test_user_001@example.com",
+          "€",
+          "bewerten"
+        ],
+        "layout_assertions": [
+          "估值结果区存在显著的金额展示（大号字体或卡片）",
+          "发送邮件为弹窗或独立区域表单，提交后出现确认提示条/确认模块"
+        ],
+        "selector_strategy": [
+          "优先定位包含 ‘Bewertung’/‘Schätzung’/‘€’ 的结果金额容器",
+          "邮件发送优先通过包含 ‘E-Mail’ label 的输入框定位",
+          "确认提示优先定位 role=alert/toast 或包含 ‘gesendet’ 的文本节点"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证估值金额（€V）展示",
+            "css": "[data-testid*='valuation'], [class*='valuation'], [class*='estimate'], [class*='result']",
+            "xpath": "//*[contains(.,'€') and (contains(.,'Bewertung') or contains(.,'Schätzung') or contains(.,'Ergebnis'))]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "configuration",
+        "information_extraction",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_type": "information_verification",
+      "task_name": "统计 App 卖点条目总数并用别名邮箱订阅",
+      "user_goal": "统计页面中 App 功能卖点的条目数，并把统计结果编码进订阅邮箱完成订阅。",
+      "instruction": "在首页向下滚动到 ‘App sei Dank: So verpasst du keine Immobilie mehr’（或等价 App 介绍）长区块。统计该区块里所有使用项目符号/对勾（bullet/check）展示的卖点条目总数 N（跨越该 App 区块中所有子模块/小标题下的条目，逐条计数）。然后滚动到页脚，找到订阅/Newsletter（或等价）邮箱输入框。使用带 plus-alias 的邮箱订阅：test_user_001+N@example.com（把你统计得到的 N 作为数字写入邮箱中），提交订阅并确保出现订阅成功或需要邮件确认的提示。",
+      "constraints": [
+        "N 必须来自对 App 介绍区块中所有可见 bullet/check 条目的逐条计数（不能凭猜测）",
+        "订阅邮箱必须严格为：test_user_001+N@example.com（N 为你统计的总数）",
+        "必须完成订阅表单提交并出现可观察的确认/提示信息"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从该长网页首页顶部开始"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "滚动到包含标题 ‘App sei Dank’ 的 App 介绍长区块（中部偏下）",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在该 App 区块内，逐条统计所有项目符号/对勾卖点条目总数 N（跨多个子标题/列/卡片）",
+          "value": null
+        },
+        {
+          "action": "scroll",
+          "target_description": "继续滚动到页面底部页脚（Footer）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "页脚中的 Newsletter/订阅模块（若需先展开）",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "Newsletter 订阅的邮箱输入框（E-Mail / E-Mail-Adresse）",
+          "value": "test_user_001+<N>@example.com"
+        },
+        {
+          "action": "click",
+          "target_description": "订阅提交按钮（Anmelden / Jetzt anmelden / Abonnieren 或等价）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "用于订阅的邮箱输入框/回显区域可观察到 ‘test_user_001+N@example.com’（其中 N 为统计得到的总条目数）",
+        "订阅提交后出现可观察的确认信号（例如 ‘Danke’、‘Bitte bestätige…’、‘Erfolgreich’ 或等价提示），表明订阅请求已被接受",
+        "N 可通过页面中 App 区块的 bullet/check 条目数量进行复核，且与邮箱别名中的数字一致"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "App sei Dank",
+          "test_user_001+",
+          "@example.com",
+          "E-Mail",
+          "Danke",
+          "bestätig"
+        ],
+        "layout_assertions": [
+          "App 区块存在多列/多段卖点列表（li/带图标的行）可供计数",
+          "页脚存在订阅表单（至少包含邮箱输入框与提交按钮）",
+          "提交后出现提示条/确认文案区域"
+        ],
+        "selector_strategy": [
+          "App 区块优先通过标题 ‘App sei Dank’ 定位容器，再在容器内统计 li 或带 check 图标的条目行",
+          "订阅表单优先通过 label/placeholder 包含 ‘E-Mail’ 定位输入框",
+          "确认提示优先定位 role=alert 或包含 ‘Danke’/‘bestätig’ 的文本"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "统计 App 卖点条目（用于复核 N）",
+            "css": "section:has(h2, h3) li, section:has(h2, h3) [class*='check'], section:has(h2, h3) [class*='bullet']",
+            "xpath": "//*[contains(.,'App sei Dank')]/following::*[self::li or contains(@class,'check')][not(ancestor::footer)]",
+            "aria": null
+          },
+          {
+            "purpose": "验证订阅邮箱输入值包含 +N 别名",
+            "css": "footer input[type='email'], footer input[name*='mail'], footer input[placeholder*='E-Mail']",
+            "xpath": "//footer//input[@type='email' or contains(@name,'mail') or contains(@placeholder,'E-Mail')]",
+            "aria": "E-Mail"
+          }
+        ]
+      },
+      "difficulty": "very_hard",
+      "coverage_tags": [
+        "information_extraction",
+        "multi_step",
+        "long_page_navigation",
+        "decision_making"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "page_summary": {
+    "site_or_product": "Zoopla（英国房产信息与房源搜索平台）",
+    "page_type": "比较平台",
+    "primary_modules": [
+      "顶部导航栏（Buy/Rent/House prices/Commercial 等入口）",
+      "首屏房源搜索卡片（Property for sale，含地点与筛选项）",
+      "房产探索/推荐模块（Explore…、Popular property searches 列表）",
+      "购房能力工具区（mortgage/affordability calculators 的入口卡片）",
+      "特色房产分类卡片区（character property：如 cottages/period/fixer-upper）",
+      "新房/筛选专题区（new-build 与 time‑saving filters：chain‑free/reduced/auction）",
+      "视频/内容模块（豪宅参观视频等）",
+      "购房指南流程模块（A complete guide to buying a home：步骤 1–5）",
+      "FAQ 折叠问答区（We answer your questions about buying a house，多个可展开条目）",
+      "页脚链接区"
+    ],
+    "notable_interactives": [
+      "房源搜索：地点输入、买卖类型切换、价格/卧室/范围等筛选、Search 按钮",
+      "专题卡片跳转：Chain free / Reduced / Auction 等快速筛选入口",
+      "计算器跳转与表单：Mortgage calculator 等可输入金额、首付、年限",
+      "FAQ 手风琴：展开/收起多个问题（aria-expanded 状态变化）",
+      "指南步骤卡片：点击进入某一步的指南详情页"
+    ],
+    "auth_visible": false,
+    "auth_evidence": []
+  },
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_type": "selection",
+      "task_name": "带预算与卧室数筛选的“待售房源”搜索并确认筛选生效",
+      "user_goal": "在 Zoopla 上按指定预算、卧室数与搜索范围找到某城市的在售房源结果页，并确认筛选条件确实被应用。",
+      "instruction": "从本页面首屏的“Property for sale”搜索框开始，搜索 Bristol 的在售房源，并把条件限定为：搜索范围 1 mile、价格区间 £200,000–£350,000、至少 2 bedrooms。执行搜索后，在结果页确认这些筛选（含数值）都已生效且可见（例如在筛选摘要/筛选 chips/URL 查询参数中）。",
+      "constraints": [
+        "交易类型必须是 for sale",
+        "地点必须是 Bristol",
+        "搜索范围必须为 1 mile（离散枚举）",
+        "最低价必须为 £200,000（数值）",
+        "最高价必须为 £350,000（数值）",
+        "卧室数必须为 2+（离散枚举/数值）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从截图所示的 Zoopla 首页开始"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "首屏左侧搜索卡片中的地点输入框（Location / area / postcode 类输入）",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "地点输入框",
+          "value": "Bristol"
+        },
+        {
+          "action": "select",
+          "target_description": "搜索卡片中的范围/距离下拉（Radius/Within）",
+          "value": "1 mile"
+        },
+        {
+          "action": "select",
+          "target_description": "搜索卡片中的最低价格（Min price）下拉",
+          "value": "£200,000"
+        },
+        {
+          "action": "select",
+          "target_description": "搜索卡片中的最高价格（Max price）下拉",
+          "value": "£350,000"
+        },
+        {
+          "action": "select",
+          "target_description": "搜索卡片中的卧室数（Bedrooms / Min beds）下拉",
+          "value": "2+"
+        },
+        {
+          "action": "click",
+          "target_description": "搜索卡片底部的 Search / Find properties 按钮",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "结果页（列表或地图视图均可）可见地点为 Bristol（标题/面包屑/搜索框回填其一）",
+        "结果页的筛选摘要/筛选 chips/筛选栏中同时出现：范围 1 mile、价格 £200,000–£350,000、卧室 2+",
+        "若可从 URL 验证：查询参数中包含与 200000、350000、2、1mile 等对应的数值/枚举（形式允许不同，但需能定位到这四个约束）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Bristol",
+          "£200,000",
+          "£350,000",
+          "2+",
+          "1 mile"
+        ],
+        "layout_assertions": [
+          "结果页顶部的搜索摘要/筛选 chips 区域可见且包含上述数值",
+          "搜索表单回填显示已选条件（至少显示价格与卧室数）"
+        ],
+        "selector_strategy": [
+          "优先定位结果页顶部的筛选 chips/summary 区域（通常包含地点、价格、卧室、距离）",
+          "其次定位左侧/顶部筛选栏中已选中的选项文本",
+          "最后使用 URL 查询参数作为辅助校验"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "结果页筛选摘要/筛选 chips 容器",
+            "css": null,
+            "xpath": "//*[contains(@class,'filter') or contains(@class,'chips') or contains(@class,'summary')][.//*[contains(.,'£200,000')]]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "coverage_tags": [
+        "filtering",
+        "multi_step",
+        "long_page_navigation",
+        "decision_making"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_type": "configuration",
+      "task_name": "用 Mortgage calculator 配置 75% LTV 并核对首付与贷款金额",
+      "user_goal": "计算并确认在指定房价与首付比例下的贷款金额与 LTV（贷款价值比）。",
+      "instruction": "在本页面向下滚动到“Work out which properties you can afford to buy（或类似购房能力工具）”区域，进入 Mortgage calculator。将房价设置为 £400,000，并把首付设置为 25%（即 £100,000）。然后确认计算器展示的贷款金额为 £300,000 且 LTV 为 75%（或等价表述）。",
+      "constraints": [
+        "Property value 必须为 £400,000（数值）",
+        "Deposit 必须为 25%（离散枚举/数值）且等价金额 £100,000（数值）",
+        "Loan amount 必须为 £300,000（数值，需由页面计算/展示或可由页面字段推导并显示）",
+        "LTV 必须为 75%（数值）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从截图所示的 Zoopla 首页开始"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动到包含 Mortgage calculator 入口的“购房能力/计算器”模块（有多个工具卡片）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "工具卡片/链接：Mortgage calculator（或同义）",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "Mortgage calculator 页面中的 Property value / Home price 输入框",
+          "value": "400000"
+        },
+        {
+          "action": "select",
+          "target_description": "Deposit 输入区域的单位切换（% 或 £），若默认不是百分比则切到 %",
+          "value": "%"
+        },
+        {
+          "action": "type",
+          "target_description": "Deposit 百分比输入框",
+          "value": "25"
+        },
+        {
+          "action": "click",
+          "target_description": "Calculate / Update results 按钮（若页面为实时计算则此步为触发更新的任意控件，如点击到别处或回车）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "页面结果区域显示 Deposit 为 25% 且对应金额为 £100,000（两者至少其一为显式展示，且能确认等价关系）",
+        "页面结果区域显示 Loan amount（或 Mortgage amount）为 £300,000",
+        "页面结果区域显示 LTV 为 75%"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "£400,000",
+          "25%",
+          "£100,000",
+          "£300,000",
+          "75%"
+        ],
+        "layout_assertions": [
+          "计算结果区域（results/summary）在输入后可见并更新",
+          "关键数值位于同一摘要卡片或结果表格中"
+        ],
+        "selector_strategy": [
+          "优先定位计算器的 results/summary 区域（常包含 LTV、loan amount、deposit）",
+          "其次定位带标签的字段旁数值（如 Loan amount、LTV）",
+          "最后用页面中货币格式（£xxx,xxx）进行文本匹配"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "Mortgage calculator 结果摘要区域",
+            "css": null,
+            "xpath": "//*[contains(.,'LTV') and (contains(.,'75%') or contains(.,'75 %'))]/ancestor::*[1]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "configuration",
+        "multi_step",
+        "long_page_navigation",
+        "information_verification"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_type": "selection",
+      "task_name": "从专题入口进入 Chain‑free 搜索并叠加多条件筛选与排序",
+      "user_goal": "快速找到符合“链条无依赖（chain‑free）”专题且满足预算与户型条件的房源列表，并确认筛选与排序生效。",
+      "instruction": "在本页向下找到“Buy a home faster with our time‑saving filters（或类似）”模块，点击进入 Chain free properties。然后在搜索/结果页把地点设置为 Manchester，房屋类型选 Houses，卧室至少 3，最高价 £500,000。最后把排序切到 Newest listed（或等价“最新发布”）。确认结果页同时体现 chain‑free 专题、上述数值筛选与排序状态。",
+      "constraints": [
+        "必须从 Chain free properties 专题入口进入（不是普通搜索后再手动加同名标签）",
+        "地点 Manchester（文本）",
+        "Property type=Houses（离散枚举）",
+        "Bedrooms=3+（离散枚举/数值）",
+        "Max price=£500,000（数值）",
+        "Sort=Newest listed（离散枚举）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从截图所示的 Zoopla 首页开始"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动到 time‑saving filters 模块（可见 Chain free / Reduced / Auction 三个入口卡片）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "time‑saving filters 模块中的 Chain free properties 卡片/链接",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "结果页顶部的地点输入框（Location）",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "地点输入框",
+          "value": "Manchester"
+        },
+        {
+          "action": "select",
+          "target_description": "筛选栏中的 Property type 下拉",
+          "value": "Houses"
+        },
+        {
+          "action": "select",
+          "target_description": "筛选栏中的 Bedrooms（Min beds）下拉",
+          "value": "3+"
+        },
+        {
+          "action": "select",
+          "target_description": "筛选栏中的 Max price 下拉",
+          "value": "£500,000"
+        },
+        {
+          "action": "select",
+          "target_description": "结果列表的 Sort by 下拉",
+          "value": "Newest listed"
+        }
+      ],
+      "success_criteria": [
+        "结果页明确处于 Chain‑free 专题（页面标题/筛选 chip/标签中出现 Chain‑free 或 Chain free）",
+        "筛选摘要/筛选 chips 同时显示：Manchester、Houses、3+ bedrooms、Max £500,000",
+        "排序控件当前值为 Newest listed（或等价“Newest”）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Manchester",
+          "Houses",
+          "3+",
+          "£500,000",
+          "Newest",
+          "Chain"
+        ],
+        "layout_assertions": [
+          "筛选 chips/summary 区域包含专题标签与数值条件",
+          "Sort by 下拉显示已选中的枚举值"
+        ],
+        "selector_strategy": [
+          "优先定位标题或筛选 chips 区域中的 'Chain' 文本与数值 '£500,000'",
+          "其次定位筛选栏已选中的 option 文本",
+          "最后通过 URL 路径/参数中 chain-free 相关片段辅助验证"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "包含专题标签与价格上限的筛选摘要区域",
+            "css": null,
+            "xpath": "//*[contains(@class,'chip') or contains(@class,'filter') or contains(@class,'summary')][contains(.,'£500,000') and (contains(.,'Chain') or contains(.,'chain'))]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "filtering",
+        "multi_step",
+        "long_page_navigation",
+        "decision_making"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_type": "information_verification",
+      "task_name": "在 FAQ 手风琴中控制展开数量并验证最终展开数=2",
+      "user_goal": "快速查看多个常见购房问题的答案，并在页面上留下可验证的“最终展开状态”。",
+      "instruction": "在本页滚动到“We answer your questions about buying a house”的 FAQ 区域。依次展开前 3 个问题，使其同时处于展开状态。随后把第 2 个问题收起，最终保持仅有 2 个问题处于展开状态（第 1 与第 3 仍展开）。",
+      "constraints": [
+        "先让前 3 个 FAQ 项同时展开（数值=3）",
+        "最终展开的 FAQ 项数量必须为 2（数值=2）",
+        "最终状态中：第 1、 第 3 项为展开；第 2 项为收起（离散状态）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从截图所示的 Zoopla 首页开始"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "滚动到 FAQ 模块标题“We answer your questions about buying a house”附近",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "FAQ 列表中的第 1 个问题行（带“+”的可点击标题行）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "FAQ 列表中的第 2 个问题行（带“+”的可点击标题行）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "FAQ 列表中的第 3 个问题行（带“+”的可点击标题行）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "再次点击第 2 个问题行以将其收起（从展开切回收起）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "FAQ 区域最终只有 2 个条目处于展开状态（可通过 aria-expanded=true 的数量=2 验证）",
+        "FAQ 第 1 与第 3 条目为展开（aria-expanded=true），第 2 条目为收起（aria-expanded=false）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "We answer your questions about buying a house"
+        ],
+        "layout_assertions": [
+          "第 1 与第 3 条目下方出现答案内容块（展开面板可见），第 2 条目答案内容块不可见",
+          "或第 1/3 的 aria-expanded=true，第 2 的 aria-expanded=false"
+        ],
+        "selector_strategy": [
+          "优先使用 FAQ 按钮/标题行的 aria-expanded 属性计数",
+          "其次通过展开面板（accordion panel）可见性判断",
+          "最后通过 DOM 结构中前 3 个 FAQ item 的状态类名（如 is-open/open/expanded）判断"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证展开数量（aria-expanded=true 的 FAQ header/button）",
+            "css": null,
+            "xpath": "//*[@aria-expanded='true']",
+            "aria": "aria-expanded=true"
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "coverage_tags": [
+        "multi_step",
+        "long_page_navigation",
+        "information_verification"
+      ]
+    }
+  ]
+}

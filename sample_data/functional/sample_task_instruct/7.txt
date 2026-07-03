@@ -1,0 +1,60 @@
+{
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_name": "用筛选+排序找到并打开符合预算的最低价独栋房源",
+      "user_goal": "在当前城市/区域结果中，筛选出符合预算与户型条件的独栋（House），并打开其中价格最低的一套查看详情。",
+      "instruction": "在该找房结果页中，把房源限定为 House（独栋/独立住宅），卧室至少 3、卫浴至少 2，价格区间设为 $600,000 到 $900,000。然后将结果按 Price (Low to High) 排序，打开排序后列表中第 1 个房源卡片进入详情页，并在详情页确认其价格、卧室数、卫浴数三项信息。",
+      "constraints": [
+        "Home type = House",
+        "Beds >= 3",
+        "Baths >= 2",
+        "Price = $600,000–$900,000",
+        "Sort = Price (Low to High)",
+        "必须打开排序后的第 1 个结果进入详情页"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "当前处于房源搜索结果页（地图+列表）"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_name": "地图换区域 + 仅看 Condo 并挑出每平方英尺最便宜的一套",
+      "user_goal": "在地图上切换到另一个子区域后，只看公寓（Condo），并通过比较价格与面积，选出单位面积最便宜的一套并把计算结果写入联系表单。",
+      "instruction": "先在右侧地图上拖动并缩放到你能看到不同一片房源点位（触发“Search this area/在此区域搜索”），点击该按钮刷新结果。然后筛选 Home type 仅保留 Condo。接着在结果列表前 3 个房源卡片中，分别读取每个房源的 Price 与 Sq Ft（面积），计算每平方英尺价格 = Price / Sq Ft（四舍五入到整数）。找出三者中每平方英尺价格最低的那一套，打开它的详情页，在详情页的“Contact agent/Request info/Message”文本框中输入你算出的每平方英尺价格（整数）并保留在页面上（无需提交）。",
+      "constraints": [
+        "必须先通过地图触发并点击“Search this area/在此区域搜索”刷新结果",
+        "Home type 仅选择 Condo",
+        "只比较刷新后列表的前 3 个房源卡片",
+        "每平方英尺价格 = Price / Sq Ft，四舍五入为整数",
+        "最终打开“每平方英尺最便宜”的那套，并把计算出的整数写入联系表单的 Message 文本框"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "地图与房源列表同时可见（需要可滚动）"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_name": "筛出带 Open House 的房源并在两套之间按总价差做决策",
+      "user_goal": "只查看有开放看房（Open House）的房源，在其中挑选更便宜的一套，并把两套房源的总价差写到页面可见位置。",
+      "instruction": "使用“More filters/更多筛选”（或等价入口）把结果限定为只显示带 Open House 的房源。然后在筛选后的列表中，打开前 2 个房源卡片（可在同一页面来回返回），记录它们各自的 Price（总价）。计算两者的总价差 = |Price1 - Price2|（以美元整数）。最后回到价格更低的那套房源详情页，在其联系表单的 Message 文本框输入“DIFF=$<价差>；CHEAPER=<该房源价格>”并保持可见（无需提交）。",
+      "constraints": [
+        "必须通过 More filters（或等价入口）启用“Open House only/仅开放看房”",
+        "只使用筛选后列表前 2 个房源作为比较对象",
+        "价差计算使用绝对值，结果为美元整数",
+        "最终停留在更便宜的那套房源详情页，并在 Message 输入框中包含 DIFF 与 CHEAPER 两个字段"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "起始为房源搜索结果页"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_name": "筛选租房并发送询问（含计算€/m²）",
+      "user_goal": "在指定城市和预算条件下找到最便宜的合规房源，并把计算出的每平米冷租写入询问信息后提交。",
+      "instruction": "从首页进入“租房/找房”流程，在 Berlin 搜索符合条件的可租公寓：2–3 室、冷租不高于 1500€、居住面积至少 60m²，且包含 Balkon/Terrasse（或等价阳台筛选）。在结果页按价格从低到高排序，打开排序后显示的第一套房源详情页。然后从详情页提取该房源的冷租金（Kaltmiete）和居住面积（Wohnfläche），计算 Kaltmiete/ Wohnfläche 得到 €/m²（四舍五入到 1 位小数）。最后点击“Kontakt/Anfrage（联系/询问）”并提交一条询问，在消息文本中同时写入提取到的 Kaltmiete、Wohnfläche，以及你计算出的 €/m²（以‘€/m²: <数值>’格式出现）。",
+      "constraints": [
+        "地点：Berlin（或等价的城市输入为 Berlin）",
+        "房型：Wohnung（公寓/住宅，若需要选择）",
+        "Zimmer：2 到 3（含）",
+        "Kaltmiete（冷租）上限：1500€",
+        "Wohnfläche（面积）下限：60 m²",
+        "必须启用 Balkon/Terrasse（或等价阳台筛选）",
+        "结果排序必须为价格从低到高（Preis aufsteigend / günstigste zuerst 或等价）",
+        "必须在询问/联系消息中出现你计算的 €/m² 数值（保留 1 位小数）"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从该长网页首页顶部开始"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_name": "融资计算：调整首付以满足月供预算并记录结果",
+      "user_goal": "用平台的融资/房贷计算器找到满足月供预算的最小首付配置，并记录最终月供与首付金额。",
+      "instruction": "从首页进入“Finanzieren / Baufinanzierung（融资/房贷）”相关入口，打开可交互的融资计算器。设定 Kaufpreis（房价）为 500000€，Sollzins/ Zinssatz（年利率）为 3.5%，并将你的目标月供预算设为 1800€（若页面没有预算字段，则以月供输出为准）。在保持房价与利率不变的情况下，逐步提高 Eigenkapital/Anzahlung（首付/自有资金），直到计算器显示的月供（Monatsrate）首次不高于 1800€。记录此时页面显示的 Eigenkapital（€E）与 Monatsrate（€R），并确保两者都在计算器摘要/结果区可见。",
+      "constraints": [
+        "Kaufpreis（房价）必须为 500000€",
+        "Zinssatz/Sollzins 必须为 3.5%",
+        "最终 Monatsrate（€R）必须 ≤ 1800€（以页面显示为准）",
+        "Eigenkapital（€E）必须为‘首次’使月供 ≤ 1800€ 的最小首付（通过逐步调节达成）",
+        "最终页面必须同时可观察到 €E 与 €R 两个数值"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从该长网页首页顶部开始"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_name": "房产估值：填写信息获取估价并发送到邮箱",
+      "user_goal": "对一套给定条件的房产进行在线估值，并把估值结果通过站内功能发送到邮箱。",
+      "instruction": "从首页进入“Immobilie bewerten（房产估值）”入口，完成估值表单：城市/邮编为 Berlin 10115；房产类型选择 Wohnung（公寓）；Wohnfläche=80 m²；Zimmer=3（若需要）；Baujahr=1995（若需要）；并选择一个合理的房屋状况（例如 Gepflegt/Good）。提交后进入结果页，读取页面显示的估值金额（€V）。然后在结果页选择‘通过邮件获取结果/Ergebnis per E-Mail’（或等价按钮），输入 test_user_001@example.com 并提交，确保出现发送/确认提示，同时估值金额 €V 仍可在页面中被观察到。",
+      "constraints": [
+        "地址/地区必须为 Berlin 10115（可分字段填写）",
+        "房产类型必须为 Wohnung（若必须选择）",
+        "Wohnfläche 必须为 80 m²",
+        "Zimmer 必须为 3（若表单要求）",
+        "Baujahr 必须为 1995（若表单要求）",
+        "必须在结果页提取估值金额 €V，并完成邮件发送动作到 test_user_001@example.com"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从该长网页首页顶部开始"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_name": "统计 App 卖点条目总数并用别名邮箱订阅",
+      "user_goal": "统计页面中 App 功能卖点的条目数，并把统计结果编码进订阅邮箱完成订阅。",
+      "instruction": "在首页向下滚动到 ‘App sei Dank: So verpasst du keine Immobilie mehr’（或等价 App 介绍）长区块。统计该区块里所有使用项目符号/对勾（bullet/check）展示的卖点条目总数 N（跨越该 App 区块中所有子模块/小标题下的条目，逐条计数）。然后滚动到页脚，找到订阅/Newsletter（或等价）邮箱输入框。使用带 plus-alias 的邮箱订阅：test_user_001+N@example.com（把你统计得到的 N 作为数字写入邮箱中），提交订阅并确保出现订阅成功或需要邮件确认的提示。",
+      "constraints": [
+        "N 必须来自对 App 介绍区块中所有可见 bullet/check 条目的逐条计数（不能凭猜测）",
+        "订阅邮箱必须严格为：test_user_001+N@example.com（N 为你统计的总数）",
+        "必须完成订阅表单提交并出现可观察的确认/提示信息"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从该长网页首页顶部开始"
+      ]
+    }
+  ]
+}

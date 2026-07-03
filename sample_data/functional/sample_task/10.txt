@@ -1,0 +1,384 @@
+{
+  "page_summary": {
+    "site_or_product": "Rightmove — UK Sold House Prices",
+    "page_type": "比较平台",
+    "primary_modules": [
+      "顶部导航栏（Buy/Rent/House Prices/Find Agent 等）+ 右上角 Sign in",
+      "主搜索模块：UK Sold House Prices（输入 UK street/town/postcode + Search 按钮）",
+      "介绍与功能说明区（sold price history / photos & floorplans / local insights）",
+      "Start tracking properties 提示条（Sign in or create an account）",
+      "内容卡片区（报告/Buyer Guides/Seller Guides）",
+      "UK house prices 快捷链接列表（热门 UK 地点、伦敦热门地点、最便宜地点等）",
+      "Explore UK house prices by region 下拉选择区（London/England/Wales/Scotland）",
+      "FAQ 折叠问答区（Your questions about house prices answered）+ 数据覆盖说明脚注",
+      "页脚（Resources/Search/Locations/Rightmove/Professional 等链接集合）"
+    ],
+    "notable_interactives": [
+      "搜索输入框（Enter a UK street, town or postcode）与 Search 按钮",
+      "Sign in 入口与“Sign in or create an account”入口",
+      "多组地区/城市链接（House prices in ...）",
+      "Explore by region 下拉框（London/England/Wales/Scotland）",
+      "FAQ 手风琴折叠项（可展开/收起）",
+      "报告与指南卡片（Get our latest report / Buyer Guides / Seller Guides）"
+    ],
+    "auth_visible": true,
+    "auth_evidence": [
+      "页面右上角可见“Sign in”按钮",
+      "“Start tracking properties”模块中可见“Sign in or create an account”按钮"
+    ]
+  },
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_type": "selection",
+      "task_name": "筛选并打开最低成交价的房源详情",
+      "user_goal": "在指定地区的已成交房源中筛出最低成交价，并进入该房源详情页核对价格一致。",
+      "instruction": "使用页面顶部“UK Sold House Prices”的搜索框查询一个英国邮编区域（建议用 SW1A 1AA 或任意可识别的 UK postcode），进入成交记录列表后，设置过滤条件为“仅显示 Flat/Apartment（公寓）且 Bedrooms=2+、半径=1 mile、时间范围=Last 12 months（或最近一年）”；然后将排序切换为“Price (Low to High)”并打开排序后第一条成交记录的详情页。你需要核对：列表第一条显示的成交价（£金额）与详情页展示的成交价完全一致，并停留在详情页用于验证。",
+      "constraints": [
+        "Bedrooms 必须为 2+（或等价的“2 bedrooms or more”）",
+        "半径必须为 1 mile（或等价的最小半径档位，且明确显示为 1）",
+        "时间范围必须为最近 12 个月（Last 12 months / Past year 等同义选项）",
+        "房屋类型必须为 Flat/Apartment（公寓）",
+        "排序必须为价格从低到高（Low to High）",
+        "最终打开的必须是排序后第一条记录（最低成交价）"
+      ],
+      "preconditions": [
+        "未登录状态也可完成",
+        "允许滚动页面找到筛选/排序控件"
+      ],
+      "steps": [
+        {
+          "action": "type",
+          "target_description": "页面顶部主模块“UK Sold House Prices”下的搜索输入框（提示为 Enter a UK street, town or postcode）",
+          "value": "SW1A 1AA"
+        },
+        {
+          "action": "click",
+          "target_description": "搜索框右侧的“Search”按钮",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "成交记录结果页中的 Property type（房屋类型）筛选控件",
+          "value": "Flat / Apartment"
+        },
+        {
+          "action": "select",
+          "target_description": "结果页 Bedrooms（卧室数）筛选控件",
+          "value": "2+"
+        },
+        {
+          "action": "select",
+          "target_description": "结果页 Radius（半径范围）筛选控件",
+          "value": "1 mile"
+        },
+        {
+          "action": "select",
+          "target_description": "结果页 Date range / Sold date（成交时间范围）筛选控件",
+          "value": "Last 12 months"
+        },
+        {
+          "action": "select",
+          "target_description": "结果页 Sort（排序）下拉框",
+          "value": "Price (Low to High)"
+        },
+        {
+          "action": "click",
+          "target_description": "排序后列表中的第 1 条成交记录（最低价）条目/卡片标题（进入详情）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "在房源详情页能看到明确的成交价（£金额）与成交日期（Sold on / Sold date），且成交价以“£”开头",
+        "详情页成交价（£金额文本）与上一页排序后第 1 条记录卡片上显示的成交价完全一致（数值一致）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "详情页存在以“£”开头的成交价文本（例如“£xxx,xxx”）",
+          "详情页存在成交日期/月份年份字段（例如包含“Sold”或日期格式）"
+        ],
+        "layout_assertions": [
+          "已从结果列表进入到单条记录详情（页面标题/地址行/详情面板与列表布局明显不同）",
+          "筛选条件在结果页会以已选状态/筛选标签呈现（Flat、2+、1 mile、Last 12 months、Low to High）"
+        ],
+        "selector_strategy": [
+          "优先定位包含“Sold price/Last sold price/Price paid”语义的详情字段",
+          "其次定位结果列表第 1 条卡片的价格字段并与详情字段做字符串一致性校验",
+          "最后使用 URL/面包屑辅助判断已进入详情页"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "详情页成交价字段（用于与列表第一条价格比对）",
+            "css": "[data-test*='sold-price'], [data-testid*='sold-price'], .soldPrice, .pricePaid",
+            "xpath": "//*[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'sold price') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'price paid')]/following::*[contains(., '£')][1]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "filtering",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_type": "comparison",
+      "task_name": "比较两座城市的年度涨跌幅并选择涨幅更高者",
+      "user_goal": "比较两个城市的房价年度变化幅度，确认哪个城市同比涨幅更高，并在该城市页面上定位到对应的百分比数值。",
+      "instruction": "从本页面“UK house prices”版块的城市链接中分别打开“House prices in Glasgow”和“House prices in Sheffield”（若其中一个在当前屏幕不可见请滚动）。在两个城市的房价页面中，各自找到“average sold price”模块旁的“change vs last year / annual change / YoY change”等同比变化百分比（带 + 或 - 的百分比）。对比这两个百分比，判断哪个更高（例如 +3.2% 高于 +1.1%，也高于 -0.5%）。最终请停留在“同比变化百分比更高”的城市页面，并确保该百分比数值在页面中可见以便验证。",
+      "constraints": [
+        "必须比较 Glasgow 与 Sheffield 两个城市（来自本页面可点击的 House prices in ... 链接）",
+        "比较指标必须是“与去年相比的变化百分比”（%），不是绝对价格",
+        "最终停留页面必须是同比变化更高的那个城市页面",
+        "在最终页面中，同比变化百分比（%）必须清晰可见且为一个具体数值（例如 +x.x% 或 -x.x%）"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "允许在新标签页打开链接或来回返回比较"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动到“UK house prices”区域，找到包含多组“House prices in ...”链接的列表",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "在“Most popular UK property locations”或相邻列表中点击“House prices in Glasgow”链接进入 Glasgow 页面",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在 Glasgow 页面读取“vs last year / annual change / YoY”对应的百分比数值（%）并记录",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "返回到包含城市链接的入口页后，点击“House prices in Sheffield”链接进入 Sheffield 页面（或切换到另一标签）",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在 Sheffield 页面读取同样口径的同比变化百分比（%）并与 Glasgow 的百分比比较，判断更高者",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "导航到同比变化百分比更高的城市页面，并滚动/定位让该百分比数值出现在可见区域",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "最终停留在 Glasgow 或 Sheffield 中“同比变化百分比（%）更高”的城市页面，且页面标题/主标题包含该城市名（Glasgow 或 Sheffield）",
+        "最终页面中能看到一个明确的同比变化百分比数值（包含“%”以及可选的“+/-”），且该数值等于比较中识别出的更高值"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "页面主标题包含“House prices in Glasgow”或“House prices in Sheffield”之一",
+          "页面中存在同比变化字段，包含“last year”或“annual change”或“YoY”语义以及一个“%”数值"
+        ],
+        "layout_assertions": [
+          "最终页面为某城市的房价详情页，而非入口聚合页（应出现该城市的统计卡片/趋势信息）",
+          "同比变化百分比位于关键统计卡片/摘要区域，并在可视区域内"
+        ],
+        "selector_strategy": [
+          "优先用包含“last year/annual/YoY”文本的统计行定位百分比数值",
+          "其次在摘要卡片中寻找包含“%”的变化值并关联到同比字段标签",
+          "最后使用页面 H1/H2 标题确认城市名称"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "城市页同比变化百分比（%）",
+            "css": "[data-test*='last-year'], [data-testid*='last-year'], [data-test*='annual-change'], .annualChange, .yoyChange",
+            "xpath": "//*[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'last year') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'annual change') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'yoy')]/following::*[contains(., '%')][1]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "very_hard",
+      "coverage_tags": [
+        "comparison",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_type": "auth_dependent",
+      "task_name": "登录后启用“Tracking”并保存一个房源为已跟踪",
+      "user_goal": "登录账号并成功将一个房源加入跟踪/收藏列表，确保页面上出现明确的“已保存/已跟踪”状态信号。",
+      "instruction": "使用页面右上角“Sign in”登录（可用提供的虚拟账号）。登录成功后，回到/继续使用 Sold House Prices 搜索一个英国邮编区域（任意有效 postcode），从成交记录或房源页面中选择任意一条房源并执行“Track/Save/Favourite（跟踪/收藏）”。最后进入账号菜单中的“Tracked properties/Saved”列表（或在房源页看到已跟踪状态），确保该房源显示为已保存/已跟踪并可被验证。",
+      "constraints": [
+        "必须通过页面可见的“Sign in”入口完成登录",
+        "必须出现登录后的账号状态信号（例如头像/账户菜单/Sign out/账户名等任一）",
+        "必须将至少 1 个房源设置为已跟踪/已保存（Track/Save/Favourite 状态发生变化）",
+        "最终页面需能验证：该房源处于“已跟踪/已保存”状态（按钮文案变化或列表中出现该房源）"
+      ],
+      "preconditions": [
+        "从未登录状态开始"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "页面右上角导航栏中的“Sign in”按钮",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "登录表单中的 Email/Username 输入框",
+          "value": "test_user_001@example.com"
+        },
+        {
+          "action": "type",
+          "target_description": "登录表单中的 Password 输入框",
+          "value": "P@ssw0rd!001"
+        },
+        {
+          "action": "click",
+          "target_description": "登录表单中的“Sign in / Log in”提交按钮",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "返回到“UK Sold House Prices”搜索模块（或通过导航进入 House Prices/Sold house prices）并点击搜索输入框",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "Sold house prices 的搜索输入框（Enter a UK street, town or postcode）",
+          "value": "SW1A 1AA"
+        },
+        {
+          "action": "click",
+          "target_description": "“Search”按钮进入结果页",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "在结果列表或房源详情页点击“Track/Save/Favourite/❤️”之类的跟踪/收藏控件，使其变为已跟踪状态",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "打开账户菜单/个人中心入口，进入“Tracked properties / Saved homes”列表页（或等价页面）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "页面顶部出现登录态信号：可见账户菜单/头像/用户入口，或“Sign out/Log out”文本出现（任一即可）",
+        "在“Tracked/Saved”列表中能看到至少 1 条已保存房源条目，或在房源页对应按钮呈现“Tracked/Saved”已激活状态（例如按钮文案从 Track 变为 Tracked/Remove，或图标高亮）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "出现“Sign out/Log out”或“Tracked properties/Saved homes”等文本",
+          "在列表条目或详情处出现“Tracked/Saved”状态文本（或等价）"
+        ],
+        "layout_assertions": [
+          "账户入口由“Sign in”切换为账户菜单/退出按钮",
+          "保存按钮状态发生变化（高亮/已选中/文案变化），或保存列表出现房源卡片"
+        ],
+        "selector_strategy": [
+          "优先使用顶部导航的账户相关按钮文本（Sign out/Account）验证登录成功",
+          "其次定位保存/跟踪按钮的 aria-pressed/selected 状态或文案变化",
+          "最后在 Tracked/Saved 列表页验证房源卡片存在"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证登录态的退出按钮或账户菜单",
+            "css": "a[href*='logout'], button:has-text('Sign out'), a:has-text('Sign out')",
+            "xpath": "//*[self::a or self::button][contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'sign out') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'log out')]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "very_hard",
+      "coverage_tags": [
+        "auth",
+        "multi_step",
+        "long_page_navigation",
+        "decision_making"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_type": "information_verification",
+      "task_name": "在 FAQ 中核对数据覆盖声明并统计问题数量",
+      "user_goal": "确认页面 FAQ 区域的数据覆盖范围声明，并统计该 FAQ 列表中可展开的问题条目数量。",
+      "instruction": "滚动到页面中部偏下的“Your questions about house prices answered”FAQ 区域。先统计该区域可见的可展开问题条目数量（每行右侧有下拉箭头的折叠项），记录为 N。然后展开最后一个问题（与“HM Land Registry update”相关的那条）以确认手风琴能正常展开。最后在 FAQ 区域下方找到关于数据覆盖范围的脚注声明，并核对其明确说明“不覆盖 Northern Ireland”。任务完成时请让：①至少一个 FAQ 项处于展开状态；②脚注声明文本可见；③N 的计数可由页面结构验证。",
+      "constraints": [
+        "必须在同一页面完成（通过滚动到 FAQ 区域）",
+        "必须展开与“HM Land Registry update house prices”相关的 FAQ 条目（或该区域最后一条）",
+        "必须读取并核对脚注声明包含“Northern Ireland”且语义为“不覆盖”",
+        "必须给出 FAQ 可展开条目的数量 N（整数），且 N 必须来自页面中该 FAQ 列表实际可见条目计数"
+      ],
+      "preconditions": [
+        "未登录状态可完成"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动至“Your questions about house prices answered”FAQ 区域（多个带下拉箭头的折叠行）",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "统计该 FAQ 区域中可见的折叠问题条目数量（每条为一行可点击展开的问句），记录为 N",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "点击最后一个 FAQ 折叠项（包含“How often does HM Land Registry update house prices?”或同义文本）使其展开",
+          "value": null
+        },
+        {
+          "action": "scroll",
+          "target_description": "在 FAQ 区域底部定位脚注/小字声明（提到 sold house price data coverage）并确保包含“Northern Ireland”的文本处于可见区域",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "至少 1 个 FAQ 项处于展开状态（可见回答内容区域，且与被点击的问题对应）",
+        "FAQ 区域下方的脚注声明可见，且包含“Northern Ireland”并表达“不覆盖/doesn't cover”语义",
+        "FAQ 可展开问题条目数量 N 为一个明确的整数，并能通过页面中可展开行数自动计数得到（N 与实际折叠项数量一致）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "FAQ 区域标题包含“Your questions about house prices answered”",
+          "脚注包含“Northern Ireland”以及“doesn't cover”或“不覆盖”语义关键词"
+        ],
+        "layout_assertions": [
+          "某一条 FAQ 展开后，其下方出现额外的回答内容块（高度增加）",
+          "FAQ 折叠项为可重复的列表行结构，可用于自动计数得到 N"
+        ],
+        "selector_strategy": [
+          "优先定位 FAQ 容器内具有按钮/aria-expanded 的折叠项并计数",
+          "其次通过 FAQ 标题下的直接子元素列表结构计数",
+          "脚注用包含“Northern Ireland”的文本节点精确定位"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "脚注声明（Northern Ireland 覆盖说明）",
+            "css": null,
+            "xpath": "//*[contains(.,'Northern Ireland') and (contains(.,'cover') or contains(.,'doesn'))]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "coverage_tags": [
+        "information_verification",
+        "multi_step",
+        "long_page_navigation"
+      ]
+    }
+  ]
+}

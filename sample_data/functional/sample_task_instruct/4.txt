@@ -1,0 +1,72 @@
+{
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_name": "在 Affordable Homes 分区中找出最低价房源并进入详情确认",
+      "user_goal": "从“Affordable Homes”里挑出最便宜的房子并在详情页确认价格无误。",
+      "instruction": "在首页向下滚动到“Affordable Homes”分区，比较该分区中可见的所有房源卡片价格，找出最低价的那套房并点击进入详情页；在详情页确认其价格与刚才最低价一致，并记录该房源的价格与地址（以页面展示为准）。",
+      "constraints": [
+        "必须在“Affordable Homes”分区内完成比较（不使用其他分区）",
+        "必须选择该分区可见房源中价格最低者",
+        "必须进入房源详情页并确认详情页价格与卡片价格一致"
+      ],
+      "preconditions": [
+        "未登录状态也可完成（不要求保存/收藏）",
+        "从截图所示首页开始"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_name": "计算两套房均价并用作 Buy 搜索的最高预算进行筛选",
+      "user_goal": "用首页两套房的均价作为预算上限，去搜索并确保结果确实不超过该预算。",
+      "instruction": "在首页“Homes around $379,000”分区中取前两张可见房源卡片的价格（截图中分别为 $355,475 与 $319,000），计算它们的均价并四舍五入到整数美元，得到最高预算 $337,238。然后回到页面顶部的 Buy 搜索栏，发起一次 Buy 搜索（地点可使用搜索框中默认/你可输入一个常见城市如 Austin, TX），并在搜索结果页把最高价格（Max price）设置为 $337,238。最后在结果列表中打开排序为“Price (Low to High)”并验证列表中首个可见结果价格不高于 $337,238。",
+      "constraints": [
+        "均价必须基于“$355,475”和“$319,000”计算：($355,475 + $319,000) / 2 = $337,237.5，四舍五入为 $337,238",
+        "搜索必须使用 Buy（非 Rent/Sell）",
+        "结果页必须把 Max price 设为 $337,238（以筛选条/筛选 chip 展示为准）",
+        "排序必须设为 Price (Low to High)",
+        "首个结果价格必须 ≤ $337,238"
+      ],
+      "preconditions": [
+        "未登录状态",
+        "从截图所示首页开始"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_name": "登录后收藏两套指定价位房源并在 Saved 列表中验证数量与价格",
+      "user_goal": "登录账号，把两套目标房源加入收藏，并在已收藏列表里确认都保存成功。",
+      "instruction": "使用页面右上角的 Log in 入口登录提供的测试账号。登录后在首页完成两次收藏：第一套从“Affordable Homes”分区收藏价格为 $129,000 的房源；第二套从“Luxury Homes”分区收藏价格为 $1,900,000 的房源。随后进入账户菜单中的 Saved homes（或 Favorites/收藏）页面，确认收藏列表里至少包含这两套房源，并且可见的收藏数量为 2（仅计本次收藏的两套；如系统已有历史收藏，请先清空或取消收藏直到仅剩这两套）。",
+      "constraints": [
+        "必须成功登录（页面出现账户菜单/头像或显示已登录用户名）",
+        "必须收藏两套指定价格房源：$129,000 与 $1,900,000",
+        "在 Saved homes/Favorites 页面中，收藏列表可见数量必须为 2",
+        "收藏列表中两条记录分别能看到价格 $129,000 与 $1,900,000"
+      ],
+      "preconditions": [
+        "从截图所示首页开始",
+        "允许使用提供的 benchmark_account"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_name": "从 Unique Homes 入口进入文章并验证标题中的价格与地点信息",
+      "user_goal": "打开首页推荐的 Unique Homes 文章，并确认文章标题包含正确的价格与地点信息。",
+      "instruction": "在首页向下滚动到“Unique Homes”推荐区，点击“Read article”进入文章详情页。在文章详情页中，找到文章标题（Headline），并验证标题同时包含：地点“Hudson Valley”和价格“$1.6 Million”。随后在同一页面找到文章分类/栏目标签，确认其为“Unique Homes”（或与 Unique Homes 同义的栏目标识）。",
+      "constraints": [
+        "必须从首页的“Unique Homes”推荐区点击“Read article”进入（不允许通过站内搜索直接打开其他文章）",
+        "标题必须同时包含离散地点字符串“Hudson Valley”和数值“$1.6 Million”",
+        "必须验证栏目/标签为“Unique Homes”（或页面明确标识该文章属于 Unique Homes）"
+      ],
+      "preconditions": [
+        "未登录状态即可完成",
+        "从截图所示首页开始"
+      ]
+    }
+  ]
+}

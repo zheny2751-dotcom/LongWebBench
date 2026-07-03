@@ -1,0 +1,73 @@
+{
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_name": "筛选并打开最低成交价的房源详情",
+      "user_goal": "在指定地区的已成交房源中筛出最低成交价，并进入该房源详情页核对价格一致。",
+      "instruction": "使用页面顶部“UK Sold House Prices”的搜索框查询一个英国邮编区域（建议用 SW1A 1AA 或任意可识别的 UK postcode），进入成交记录列表后，设置过滤条件为“仅显示 Flat/Apartment（公寓）且 Bedrooms=2+、半径=1 mile、时间范围=Last 12 months（或最近一年）”；然后将排序切换为“Price (Low to High)”并打开排序后第一条成交记录的详情页。你需要核对：列表第一条显示的成交价（£金额）与详情页展示的成交价完全一致，并停留在详情页用于验证。",
+      "constraints": [
+        "Bedrooms 必须为 2+（或等价的“2 bedrooms or more”）",
+        "半径必须为 1 mile（或等价的最小半径档位，且明确显示为 1）",
+        "时间范围必须为最近 12 个月（Last 12 months / Past year 等同义选项）",
+        "房屋类型必须为 Flat/Apartment（公寓）",
+        "排序必须为价格从低到高（Low to High）",
+        "最终打开的必须是排序后第一条记录（最低成交价）"
+      ],
+      "preconditions": [
+        "未登录状态也可完成",
+        "允许滚动页面找到筛选/排序控件"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_name": "比较两座城市的年度涨跌幅并选择涨幅更高者",
+      "user_goal": "比较两个城市的房价年度变化幅度，确认哪个城市同比涨幅更高，并在该城市页面上定位到对应的百分比数值。",
+      "instruction": "从本页面“UK house prices”版块的城市链接中分别打开“House prices in Glasgow”和“House prices in Sheffield”（若其中一个在当前屏幕不可见请滚动）。在两个城市的房价页面中，各自找到“average sold price”模块旁的“change vs last year / annual change / YoY change”等同比变化百分比（带 + 或 - 的百分比）。对比这两个百分比，判断哪个更高（例如 +3.2% 高于 +1.1%，也高于 -0.5%）。最终请停留在“同比变化百分比更高”的城市页面，并确保该百分比数值在页面中可见以便验证。",
+      "constraints": [
+        "必须比较 Glasgow 与 Sheffield 两个城市（来自本页面可点击的 House prices in ... 链接）",
+        "比较指标必须是“与去年相比的变化百分比”（%），不是绝对价格",
+        "最终停留页面必须是同比变化更高的那个城市页面",
+        "在最终页面中，同比变化百分比（%）必须清晰可见且为一个具体数值（例如 +x.x% 或 -x.x%）"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "允许在新标签页打开链接或来回返回比较"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_name": "登录后启用“Tracking”并保存一个房源为已跟踪",
+      "user_goal": "登录账号并成功将一个房源加入跟踪/收藏列表，确保页面上出现明确的“已保存/已跟踪”状态信号。",
+      "instruction": "使用页面右上角“Sign in”登录（可用提供的虚拟账号）。登录成功后，回到/继续使用 Sold House Prices 搜索一个英国邮编区域（任意有效 postcode），从成交记录或房源页面中选择任意一条房源并执行“Track/Save/Favourite（跟踪/收藏）”。最后进入账号菜单中的“Tracked properties/Saved”列表（或在房源页看到已跟踪状态），确保该房源显示为已保存/已跟踪并可被验证。",
+      "constraints": [
+        "必须通过页面可见的“Sign in”入口完成登录",
+        "必须出现登录后的账号状态信号（例如头像/账户菜单/Sign out/账户名等任一）",
+        "必须将至少 1 个房源设置为已跟踪/已保存（Track/Save/Favourite 状态发生变化）",
+        "最终页面需能验证：该房源处于“已跟踪/已保存”状态（按钮文案变化或列表中出现该房源）"
+      ],
+      "preconditions": [
+        "从未登录状态开始"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_name": "在 FAQ 中核对数据覆盖声明并统计问题数量",
+      "user_goal": "确认页面 FAQ 区域的数据覆盖范围声明，并统计该 FAQ 列表中可展开的问题条目数量。",
+      "instruction": "滚动到页面中部偏下的“Your questions about house prices answered”FAQ 区域。先统计该区域可见的可展开问题条目数量（每行右侧有下拉箭头的折叠项），记录为 N。然后展开最后一个问题（与“HM Land Registry update”相关的那条）以确认手风琴能正常展开。最后在 FAQ 区域下方找到关于数据覆盖范围的脚注声明，并核对其明确说明“不覆盖 Northern Ireland”。任务完成时请让：①至少一个 FAQ 项处于展开状态；②脚注声明文本可见；③N 的计数可由页面结构验证。",
+      "constraints": [
+        "必须在同一页面完成（通过滚动到 FAQ 区域）",
+        "必须展开与“HM Land Registry update house prices”相关的 FAQ 条目（或该区域最后一条）",
+        "必须读取并核对脚注声明包含“Northern Ireland”且语义为“不覆盖”",
+        "必须给出 FAQ 可展开条目的数量 N（整数），且 N 必须来自页面中该 FAQ 列表实际可见条目计数"
+      ],
+      "preconditions": [
+        "未登录状态可完成"
+      ]
+    }
+  ]
+}

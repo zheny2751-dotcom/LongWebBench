@@ -1,0 +1,498 @@
+{
+  "page_summary": {
+    "site_or_product": "idealista（西班牙房产买卖/租赁平台）首页长页",
+    "page_type": "旅游 | 比较平台 | 其他",
+    "primary_modules": [
+      "顶部导航栏（含 Add your listing for free、Log in）",
+      "首页主搜索区（Buy/Rent 切换、房源类型下拉、地点输入框、Search 按钮）",
+      "功能入口卡片区（Draw your own area、Publish your listing、App/QR、Valuation、Mortgages 等）",
+      "专题推荐区（holiday rentals、real estate agency 推荐等）",
+      "资讯/新闻卡片（idealista/news）",
+      "国家站点入口（idealista Italy / idealista Portugal + 房源数量）",
+      "按省份/城市浏览入口（Search for properties by province and municipality + Buy/Rent/Agencies 标签与省份列表）",
+      "页脚（帮助链接、语言切换、App 下载按钮等）"
+    ],
+    "notable_interactives": [
+      "Buy / Rent 切换按钮",
+      "房源类型下拉（Homes 等）",
+      "地点搜索输入框（Search in Spain）与 Search 提交按钮",
+      "功能入口链接（Value your house for free、Discover idealista mortgages、See winter holiday rentals、Find a real estate agency）",
+      "新闻卡片 Read more / 更多指南入口",
+      "idealista Italy / idealista Portugal 入口卡片（带房源数量文本）",
+      "按 Buy/Rent/Agencies 切换的省份/城市链接列表",
+      "Log in 登录入口",
+      "语言选择下拉（English）"
+    ],
+    "auth_visible": true,
+    "auth_evidence": [
+      "页面右上角可见“Log in”入口"
+    ]
+  },
+  "benchmark_account": {
+    "username": "test_user_001",
+    "email": "test_user_001@example.com",
+    "password": "P@ssw0rd!001"
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "task_type": "comparison",
+      "task_name": "对比 Italy 与 Portugal 的房源规模并进入更大的站点",
+      "user_goal": "比较 idealista Italy 与 idealista Portugal 展示的房源数量，计算差值并进入房源更多的国家站点。",
+      "instruction": "在该长网页中找到“We're also number 1 in Italy and Portugal”区域，读取 idealista Italy 与 idealista Portugal 两张卡片上显示的房源数量（带逗号的数字也算），判断哪一个数量更大并计算两者差值（大-小）。然后点击房源数量更大的那张国家卡片进入对应站点，确保进入的国家与比较结论一致，并能在进入前后定位到用于计算的两个数量值。",
+      "constraints": [
+        "必须从同一模块的两张卡片中提取两个房源数量数值",
+        "必须计算差值 = (更大数量 - 更小数量)，差值需为明确的整数",
+        "必须点击数量更大的国家卡片进入其站点"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "从首页开始"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动到包含标题“We're also number 1 in Italy and Portugal”的模块",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在该模块中读取“idealista Italy”卡片上的房源数量与“idealista Portugal”卡片上的房源数量，并计算差值（大-小）",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "点击房源数量更大的那张国家卡片链接（idealista Italy 或 idealista Portugal）进入对应站点",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "在“idealista Italy”卡片中可提取到房源数量数值 <ITALY_COUNT>，在“idealista Portugal”卡片中可提取到房源数量数值 <PORTUGAL_COUNT>（两者均为可解析的整数，允许千分位逗号）",
+        "比较结果与点击结果一致：若 <ITALY_COUNT> > <PORTUGAL_COUNT> 则进入 Italy 站点；若 <PORTUGAL_COUNT> > <ITALY_COUNT> 则进入 Portugal 站点",
+        "可验证差值 <DIFF> = max(<ITALY_COUNT>, <PORTUGAL_COUNT>) - min(<ITALY_COUNT>, <PORTUGAL_COUNT>)（<DIFF> 为明确整数）",
+        "进入的落地页可观察到与所选国家一致的站点标识文本（例如页面中出现“idealista Italy”或“idealista Portugal”相关标识/标题/域名线索之一）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "We're also number 1 in Italy and Portugal",
+          "idealista Italy",
+          "idealista Portugal",
+          "<ITALY_COUNT>",
+          "<PORTUGAL_COUNT>",
+          "<DIFF>"
+        ],
+        "layout_assertions": [
+          "对比模块中同时可见两张国家卡片",
+          "点击后发生页面跳转（URL 或页面标题/主标识改变）"
+        ],
+        "selector_strategy": [
+          "优先用包含标题“We're also number 1 in Italy and Portugal”的区块作为锚点，然后在其后代节点中分别定位包含“idealista Italy/Portugal”的卡片文本并提取数字",
+          "点击目标使用卡片容器内的主链接（a/button）",
+          "落地页验证优先取页面标题/站点logo旁文本"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "定位 Italy/Portugal 对比模块",
+            "css": null,
+            "xpath": "//*[contains(.,\"We're also number 1 in Italy and Portugal\")]/ancestor::*[self::section or self::div][1]",
+            "aria": null
+          },
+          {
+            "purpose": "提取 idealista Italy 卡片中的房源数量",
+            "css": null,
+            "xpath": "//*[contains(.,\"We're also number 1 in Italy and Portugal\")]/ancestor::*[self::section or self::div][1]//*[contains(.,\"idealista Italy\")][1]",
+            "aria": null
+          },
+          {
+            "purpose": "提取 idealista Portugal 卡片中的房源数量",
+            "css": null,
+            "xpath": "//*[contains(.,\"We're also number 1 in Italy and Portugal\")]/ancestor::*[self::section or self::div][1]//*[contains(.,\"idealista Portugal\")][1]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "medium",
+      "coverage_tags": [
+        "comparison",
+        "multi_step",
+        "long_page_navigation",
+        "information_extraction",
+        "decision_making"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "task_type": "selection",
+      "task_name": "搜索巴塞罗那购房并用多条件筛选后选择最低价房源",
+      "user_goal": "在巴塞罗那找到满足预算与户型条件的在售房源，并在筛选后选择价格最低的一套进行核对。",
+      "instruction": "使用首页顶部的主搜索框执行购房搜索：选择 Buy，房源类型保持 Homes，在地点输入框中搜索 Barcelona 并提交。进入结果页后，设置筛选条件：最高总价不超过 300,000（货币以页面为准），卧室数至少 2（2+）。然后将排序切换为“价格从低到高/Lowest price”。在筛选与排序生效后，打开列表中的第一套房源详情，提取并记录：总价、卧室数、面积（m² 或 sq m）以及页面展示的单价（€/m² 或等价单位）。计算你提取的单价=总价/面积（四舍五入到与页面显示一致的精度），并确认与页面显示的单价一致。",
+      "constraints": [
+        "必须通过首页主搜索区发起搜索（不是通过省份目录直接进入）",
+        "必须设置最高总价=300,000（或等价格式），并设置卧室至少 2",
+        "必须将排序设置为“价格从低到高/lowest price”或等价选项",
+        "必须打开排序后列表的第一条房源并在详情中核对单价（总价/面积）"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "从首页开始"
+      ],
+      "steps": [
+        {
+          "action": "select",
+          "target_description": "首页主搜索区的交易类型切换（Buy/Rent），选择 Buy",
+          "value": "Buy"
+        },
+        {
+          "action": "select",
+          "target_description": "首页主搜索区的房源类型下拉（显示 Homes 或类似）保持/选择 Homes",
+          "value": "Homes"
+        },
+        {
+          "action": "type",
+          "target_description": "首页主搜索区地点输入框（placeholder 类似“Search in Spain”）",
+          "value": "Barcelona"
+        },
+        {
+          "action": "click",
+          "target_description": "首页主搜索区的“Search”按钮提交搜索",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "结果页筛选：最高价格（Max price / Price up to）输入或下拉选择",
+          "value": "300000"
+        },
+        {
+          "action": "select",
+          "target_description": "结果页筛选：卧室数（Bedrooms）选择至少 2（2+）",
+          "value": "2+"
+        },
+        {
+          "action": "select",
+          "target_description": "结果页排序下拉（Sort by）选择“Price lowest first / Lowest price”",
+          "value": "Price: lowest"
+        },
+        {
+          "action": "click",
+          "target_description": "在排序后的列表中点击第一条房源卡片进入详情页（通常为最便宜房源）",
+          "value": null
+        },
+        {
+          "action": "compare",
+          "target_description": "在详情页提取总价<PRICE>、面积<AREA>、页面显示单价<PRICE_PER_M2_SHOWN>，计算<PRICE_PER_M2_CALC>=<PRICE>/<AREA>并与<PRICE_PER_M2_SHOWN>核对一致（按页面显示精度四舍五入）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "结果页可观察到筛选条件已生效：最高总价显示为 300,000（或等价格式）且卧室显示为 2+（或等价枚举）",
+        "排序控件显示当前为“Price: lowest / Lowest price（价格从低到高）”或语义等价选项",
+        "打开的房源详情页中可提取到总价 <PRICE> 与卧室数 <BEDS>，并满足 <PRICE> ≤ 300000 且 <BEDS> ≥ 2",
+        "详情页显示单价 <PRICE_PER_M2_SHOWN>，且按页面精度计算得到的 <PRICE_PER_M2_CALC> 与 <PRICE_PER_M2_SHOWN>一致"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Barcelona",
+          "300,000",
+          "2+",
+          "Price",
+          "m²",
+          "<PRICE>",
+          "<AREA>",
+          "<BEDS>",
+          "<PRICE_PER_M2_SHOWN>",
+          "<PRICE_PER_M2_CALC>"
+        ],
+        "layout_assertions": [
+          "筛选条件在结果页以筛选面板的选中态或顶部筛选标签（chips）可见",
+          "排序控件在结果列表上方可见且有当前选项显示",
+          "进入房源详情页后出现房源标题、价格区块、房源特征（bedrooms/area）区块"
+        ],
+        "selector_strategy": [
+          "优先用结果页顶部筛选标签/已选条件区域来断言 300,000 与 2+",
+          "详情页优先定位价格主标题（通常为 h1/h2 附近的大号数字）与特征列表（bedrooms、m²）",
+          "单价优先定位包含“€/m²”或“/m²”的文本节点"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证筛选条件（max price 与 bedrooms）可见",
+            "css": null,
+            "xpath": "//*[contains(.,\"300\") and (contains(.,\"Bedrooms\") or contains(.,\"bed\") or contains(.,\"2+\"))]",
+            "aria": null
+          },
+          {
+            "purpose": "详情页价格与单价区域",
+            "css": null,
+            "xpath": "//*[self::main or self::div][.//*[contains(.,\"€/m²\") or contains(.,\"/m²\")]]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "hard",
+      "coverage_tags": [
+        "filtering",
+        "sorting",
+        "decision_making",
+        "multi_step",
+        "long_page_navigation",
+        "information_extraction"
+      ]
+    },
+    {
+      "task_id": "T3",
+      "task_type": "mixed",
+      "task_name": "用房贷工具对比两种利率并把差额提交到咨询表单",
+      "user_goal": "在房贷页面对比不同利率下的月供，算出差额并把结果提交给咨询/联系表单。",
+      "instruction": "从首页进入“Discover idealista mortgages”房贷入口。在房贷计算/模拟器中完成两次计算：场景A：房价 250000，首付/自有资金 50000，年限 25 年，利率 3.0%；场景B：保持其他不变，仅将利率改为 3.5%。分别记录两次计算得到的月供（Monthly payment）<PAY_A> 与 <PAY_B>，计算差额 <DELTA> = <PAY_B> - <PAY_A>（按页面显示精度）。随后在页面中找到“Get advice / Contact / Request information（咨询/联系）”之类的表单入口，提交一条咨询信息，内容中必须包含你计算出的 <DELTA> 数值。提交后确认出现提交成功的明确提示。",
+      "constraints": [
+        "必须从首页点击进入 mortgages 入口（不是直接改 URL）",
+        "必须完成两个利率场景（3.0% 与 3.5%）并记录两个明确的月供数值",
+        "必须计算差额 <DELTA> 且将 <DELTA> 写入表单消息后提交",
+        "提交后必须出现可观察的成功确认信号（例如 Thank you / Message sent / Request submitted）"
+      ],
+      "preconditions": [
+        "未登录状态可完成",
+        "从首页开始"
+      ],
+      "steps": [
+        {
+          "action": "scroll",
+          "target_description": "向下滚动找到带标题“We find your mortgage / Discover idealista mortgages”的卡片模块",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "点击“Discover idealista mortgages”链接进入房贷页面",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "房贷计算器输入：Property price / Home price（房价）",
+          "value": "250000"
+        },
+        {
+          "action": "type",
+          "target_description": "房贷计算器输入：Savings / Down payment（首付/自有资金）",
+          "value": "50000"
+        },
+        {
+          "action": "select",
+          "target_description": "房贷计算器输入：Term（贷款年限）选择 25 years",
+          "value": "25"
+        },
+        {
+          "action": "type",
+          "target_description": "房贷计算器输入：Interest rate（利率）设置为 3.0%",
+          "value": "3.0"
+        },
+        {
+          "action": "compare",
+          "target_description": "读取场景A月供数值 <PAY_A>（Monthly payment）",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "仅修改利率为 3.5%（其余参数保持不变）",
+          "value": "3.5"
+        },
+        {
+          "action": "compare",
+          "target_description": "读取场景B月供数值 <PAY_B>，计算差额 <DELTA>=<PAY_B>-<PAY_A>",
+          "value": null
+        },
+        {
+          "action": "click",
+          "target_description": "找到并进入咨询/联系/请求信息表单入口（Get advice / Contact / Request info 等）",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "在表单消息/备注字段中输入包含差额 <DELTA> 的一句话（例如：“Difference between 3.5% and 3.0% monthly payment is <DELTA>.”）",
+          "value": "Difference between 3.5% and 3.0% monthly payment is <DELTA>."
+        },
+        {
+          "action": "type",
+          "target_description": "表单邮箱字段（如必填）",
+          "value": "test_user_001@example.com"
+        },
+        {
+          "action": "click",
+          "target_description": "提交表单（Send/Submit/Request）",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "房贷页面可提取到两次计算的月供数值 <PAY_A>（利率3.0%）与 <PAY_B>（利率3.5%），且两者为可解析的货币数值",
+        "可验证计算差额 <DELTA> = <PAY_B> - <PAY_A>（按页面精度）并且 <DELTA> > 0",
+        "提交成功后的确认提示可见（如 “Thank you”, “Message sent”, “Request submitted” 等其一）",
+        "提交内容回显或确认摘要中能定位到包含 <DELTA> 的消息文本（或在成功页可再次打开查看已提交消息）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Discover idealista mortgages",
+          "Monthly payment",
+          "3.0",
+          "3.5",
+          "<PAY_A>",
+          "<PAY_B>",
+          "<DELTA>",
+          "Thank you",
+          "Message sent",
+          "Request submitted"
+        ],
+        "layout_assertions": [
+          "房贷计算器区域含多个输入字段（price/savings/term/interest）与结果区域（月供）",
+          "提交后出现成功提示条/成功页面"
+        ],
+        "selector_strategy": [
+          "结果值优先用包含“Monthly payment”的同一行/同一块区域提取相邻数字",
+          "表单消息字段优先通过 textarea 或带 label 的输入定位",
+          "成功提示优先找 role=alert 或包含 Thank you/Message sent 的块"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "抓取月供结果文本",
+            "css": null,
+            "xpath": "//*[contains(.,\"Monthly payment\")]/following::*[1]",
+            "aria": null
+          },
+          {
+            "purpose": "提交成功提示",
+            "css": null,
+            "xpath": "//*[@role='alert' or contains(.,\"Thank you\") or contains(.,\"Message sent\") or contains(.,\"Request submitted\")]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "very_hard",
+      "coverage_tags": [
+        "configuration",
+        "multi_step",
+        "long_page_navigation",
+        "information_extraction",
+        "calculation",
+        "form_submission"
+      ]
+    },
+    {
+      "task_id": "T4",
+      "task_type": "auth_dependent",
+      "task_name": "登录后创建一个带数值约束的租房收藏/提醒",
+      "user_goal": "登录账号后完成一次租房搜索，设置明确的价格与面积筛选，并将该搜索保存为提醒（或收藏一套房源作为替代）。",
+      "instruction": "从首页右上角点击 Log in 使用提供的账号登录。登录成功后，使用首页（或站点任意页可见的全局搜索）发起租房搜索：选择 Rent，地点输入 Valencia 并提交。进入结果页后，设置筛选：最高月租不超过 1200（货币以页面为准），最小面积至少 60 m²（或等价单位）。在筛选生效后，优先创建“保存搜索/创建提醒/alert”并启用（如站点提供）；如果没有搜索提醒功能，则收藏（save/favourite）列表中的第一套房源作为替代。最终需要能明确验证：已登录状态 + 筛选数值已设置 + 已创建提醒或已收藏成功。",
+      "constraints": [
+        "必须通过页面可见的 Log in 入口完成登录",
+        "必须使用 Rent 搜索 Valencia",
+        "必须设置 max rent=1200 与 min area=60",
+        "必须完成一个持久化动作：保存搜索提醒（优先）或收藏第一套房源（备选）"
+      ],
+      "preconditions": [
+        "从首页开始",
+        "允许使用提供的 benchmark_account 登录"
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "target_description": "页面右上角“Log in”入口",
+          "value": null
+        },
+        {
+          "action": "type",
+          "target_description": "登录表单用户名/邮箱输入框",
+          "value": "test_user_001@example.com"
+        },
+        {
+          "action": "type",
+          "target_description": "登录表单密码输入框",
+          "value": "P@ssw0rd!001"
+        },
+        {
+          "action": "click",
+          "target_description": "登录表单提交按钮（Log in / Sign in）",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "全局搜索交易类型切换选择 Rent",
+          "value": "Rent"
+        },
+        {
+          "action": "type",
+          "target_description": "地点输入框输入 Valencia",
+          "value": "Valencia"
+        },
+        {
+          "action": "click",
+          "target_description": "Search 按钮提交搜索",
+          "value": null
+        },
+        {
+          "action": "select",
+          "target_description": "结果页筛选：最高租金（Max price / Rent up to）设为 1200",
+          "value": "1200"
+        },
+        {
+          "action": "select",
+          "target_description": "结果页筛选：最小面积（Min size / Minimum area）设为 60",
+          "value": "60"
+        },
+        {
+          "action": "click",
+          "target_description": "点击“Save search / Create alert / Alertas”创建搜索提醒（若存在）；否则点击第一条房源卡片上的收藏/心形按钮保存该房源",
+          "value": null
+        }
+      ],
+      "success_criteria": [
+        "页面顶部可验证已登录状态：出现用户菜单/头像/账户名或出现“Log out”入口（任一即可）",
+        "结果页可观察到筛选条件生效：最高租金显示为 1200（或等价格式）且最小面积显示为 60 m²（或等价格式）",
+        "已完成持久化动作并出现明确状态信号：成功创建搜索提醒（例如出现“Alert created / Saved search”或提醒开关为开启态），或第一条房源收藏按钮变为已收藏态（例如心形高亮/出现“Saved”文本）",
+        "若为提醒路径：提醒列表/确认弹层中能看到该搜索位置为 Valencia 且包含 1200 与 60 的数值约束摘要（至少包含其中两个数值）"
+      ],
+      "verification_hints": {
+        "text_assertions": [
+          "Log out",
+          "Valencia",
+          "1200",
+          "60",
+          "m²",
+          "Save search",
+          "Alert",
+          "Saved",
+          "Added to favourites"
+        ],
+        "layout_assertions": [
+          "登录后右上角区域从“Log in”变为用户态入口（头像/菜单/退出）",
+          "筛选条件以选中态或筛选标签（chips）形式在结果页可见",
+          "提醒创建成功后出现弹层/提示条/开关状态变化；收藏成功后图标状态变化"
+        ],
+        "selector_strategy": [
+          "优先用顶部导航区域查找“Log out”或用户菜单按钮",
+          "筛选断言优先从已选条件 chips/过滤摘要中定位 1200 与 60",
+          "保存/提醒成功优先找 role=alert、toast 提示、或按钮 aria-pressed=true/选中态 class"
+        ],
+        "suggested_selectors": [
+          {
+            "purpose": "验证登录态（退出入口或用户菜单）",
+            "css": null,
+            "xpath": "//*[contains(.,\"Log out\") or contains(@aria-label,\"account\") or contains(@aria-label,\"user\")]",
+            "aria": null
+          },
+          {
+            "purpose": "验证筛选数值 1200 与 60 出现在已选条件区域",
+            "css": null,
+            "xpath": "//*[contains(.,\"1200\") and (contains(.,\"60\") or contains(.,\"m²\") or contains(.,\"sqm\"))]",
+            "aria": null
+          }
+        ]
+      },
+      "difficulty": "very_hard",
+      "coverage_tags": [
+        "auth",
+        "filtering",
+        "multi_step",
+        "long_page_navigation",
+        "decision_making",
+        "state_change_verification"
+      ]
+    }
+  ]
+}
